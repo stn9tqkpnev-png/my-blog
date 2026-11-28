@@ -1,6 +1,6 @@
 ---
 title: "Amazfit T-Rexはどれを買う？現行5モデルを比較しました"
-description: "Amazfit T-Rexの現行5モデル（T-Rex 3、3 Pro 44mm/48mm、Ultra 2、Dual Solar）の違いを公式仕様で比較しました。電池、画面と素材、通話と懐中電灯、地図ナビの4つの違いと、モデルごとの向き・不向きを整理しています。価格は2026年11月29日に確認したものです。"
+description: "Amazfit T-Rexの現行5モデル（T-Rex 3、3 Pro 44mm/48mm、Ultra 2、Dual Solar）の違いを公式仕様で比較しました。価格、解像度、バッテリー、素材、通話、地図ナビまでの一覧表と、モデルごとの向き・不向きを整理しています。価格は2026年11月29日に確認したものです。"
 pubDate: "Nov 29 2026"
 tags: ["スマートウォッチ", "Amazfit", "ガジェット"]
 heroImage: "../../assets/trex-series-hero.webp"
@@ -12,72 +12,41 @@ import RelatedArticle from "../../components/RelatedArticle.astro";
 
 **AmazfitのT-Rexシリーズは、現在5モデルが販売されています。名前が似ていて価格差も大きいため、公式仕様をもとに違いを整理しました。結論を先に書くと、5モデルの違いは電池、画面と素材、通話と懐中電灯、地図ナビの充実度の4点に集約されます。価格で選ぶならT-Rex 3、一通りそろった1台ならT-Rex 3 Pro 48mmが中心になります。私はT-Rex 2を3年使っていて、買い替えの目線でも見ています。なお、T-Rex 3以降のモデルはまだ使っていないため、この記事は公式仕様と価格の比較です。価格は2026年11月29日にAmazonで確認したもので、ブラックフライデーのセール価格を含みます。**
 
-## 現行ラインナップは5モデル
+## 条件から選ぶ
+
+4つの質問に答えると、仕様の違いから候補を1つに絞ります。
+
+<div style="border: 2px solid #14213D; border-radius: 12px; padding: 20px; margin: 32px 0; background: #ffffff;">
+<p style="font-weight: bold; margin: 4px 0 8px;">1. 主な使い方は？</p>
+<label style="display: block; margin: 6px 0;"><input type="radio" name="tq1" value="daily" /> 日常・ランニング中心</label>
+<label style="display: block; margin: 6px 0;"><input type="radio" name="tq1" value="mountain" /> 登山・トレイル</label>
+<label style="display: block; margin: 6px 0;"><input type="radio" name="tq1" value="ultra" /> ウルトラマラソン・長期縦走</label>
+<label style="display: block; margin: 6px 0;"><input type="radio" name="tq1" value="offgrid" /> 充電できない環境で数週間</label>
+<p style="font-weight: bold; margin: 18px 0 8px;">2. 腕の太さ・好みのサイズは？</p>
+<label style="display: block; margin: 6px 0;"><input type="radio" name="tq2" value="small" /> 腕が細め・小さい方がいい</label>
+<label style="display: block; margin: 6px 0;"><input type="radio" name="tq2" value="standard" /> 標準サイズでよい</label>
+<label style="display: block; margin: 6px 0;"><input type="radio" name="tq2" value="large" /> 大きくても構わない</label>
+<p style="font-weight: bold; margin: 18px 0 8px;">3. 時計での通話（スピーカー）と懐中電灯は？</p>
+<label style="display: block; margin: 6px 0;"><input type="radio" name="tq3" value="both" /> 両方ほしい</label>
+<label style="display: block; margin: 6px 0;"><input type="radio" name="tq3" value="either" /> どちらかあればよい</label>
+<label style="display: block; margin: 6px 0;"><input type="radio" name="tq3" value="none" /> 要らない</label>
+<p style="font-weight: bold; margin: 18px 0 8px;">4. ダイビングでの使用は？</p>
+<label style="display: block; margin: 6px 0;"><input type="radio" name="tq4" value="scuba" /> スクーバもする</label>
+<label style="display: block; margin: 6px 0;"><input type="radio" name="tq4" value="free" /> フリーダイビングだけ</label>
+<label style="display: block; margin: 6px 0;"><input type="radio" name="tq4" value="none" /> しない</label>
+<button type="button" id="trex-quiz-btn" style="margin-top: 20px; background: #E8480C; color: #ffffff; border: none; border-radius: 999px; padding: 12px 32px; font-size: 16px; font-weight: bold; cursor: pointer;">結果を見る</button>
+<div id="trex-quiz-result" style="display: none; margin-top: 20px; padding: 16px; background: #FFF6EC; border-radius: 8px;"></div>
+</div>
+
+<script src="/trex-quiz.js"></script>
+
+## モデル一覧
 
 エントリーのT-Rex 3（定価39,900円）、小型のT-Rex 3 Pro 44mm（定価54,980円）、T-Rex 3 Pro 48mm（定価59,900円）、最上位機種として発売されたT-Rex Ultra 2（定価89,900円）、両面ソーラー充電のT-Rex Dual Solar（定価109,800円）の5モデルです。
 
 ブラックフライデーのセール価格は、T-Rex 3が30,318円、T-Rex 3 Pro 44mmが41,781円（カラーによって39,027円のものもあります）、T-Rex 3 Pro 48mmが45,518円、T-Rex Ultra 2が68,318円、T-Rex Dual Solarが98,818円です（2026年11月29日確認）。
 
 私が使っているT-Rex 2と初代のT-Rex Ultraは、現在の公式ラインナップには入っていません。新品で買えるのはこの5モデルです。
-
-## 5モデルに共通している部分
-
-どのモデルも、デュアルバンド対応の6衛星測位、オフラインマップ、心拍・血中酸素・ストレス・皮膚温を測るセンサー、気圧高度計とコンパス、10ATM防水を備えています。音声アシスタントのZepp Flowは日本語に対応し、YAMAPやヤマレコで作ったルートの取り込みも全モデルでできます。
-
-土台の部分は5モデルで共通しているため、選ぶときに見るのは次の違いです。
-
-## 5モデルの比較表
-
-主な仕様を一覧にしました。価格は2026年11月29日に確認したセール価格です。
-
-<div style="overflow-x: auto; margin: 32px 0;">
-<table style="border-collapse: collapse; width: 100%; min-width: 680px; font-size: 14px;">
-<tr><th style="background:#14213D;color:#fff;border:1px solid #14213D;padding:8px 10px;text-align:center;white-space:nowrap;"></th><th style="background:#14213D;color:#fff;border:1px solid #14213D;padding:8px 10px;text-align:center;white-space:nowrap;">T-Rex 3</th><th style="background:#14213D;color:#fff;border:1px solid #14213D;padding:8px 10px;text-align:center;white-space:nowrap;">T-Rex 3 Pro 44mm</th><th style="background:#14213D;color:#fff;border:1px solid #14213D;padding:8px 10px;text-align:center;white-space:nowrap;">T-Rex 3 Pro 48mm</th><th style="background:#14213D;color:#fff;border:1px solid #14213D;padding:8px 10px;text-align:center;white-space:nowrap;">T-Rex Ultra 2</th><th style="background:#14213D;color:#fff;border:1px solid #14213D;padding:8px 10px;text-align:center;white-space:nowrap;">T-Rex Dual Solar</th></tr>
-<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">セール価格</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">30,318円</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">41,781円から</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">45,518円</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">68,318円</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">98,818円</td></tr>
-<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">定価</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">39,900円</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">54,980円</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">59,900円</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">89,900円</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">109,800円</td></tr>
-<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">ケース径</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">48.5mm</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">44.8mm</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">48mm</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">51mm</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">51.4mm</td></tr>
-<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">重さ</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">68.3g</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">46.8g</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">52g</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">89.2g</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">69g</td></tr>
-<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">画面</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">1.5インチ</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">1.32インチ</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">1.5インチ</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">1.5インチ</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">1.32インチ</td></tr>
-<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">ガラス</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">ゴリラガラス</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">サファイア</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">サファイア</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">サファイア</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">サファイア</td></tr>
-<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">ベゼル</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">ステンレス</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">チタン</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">チタン</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">チタン</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">チタン</td></tr>
-<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">電池（通常使用）</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">最大27日</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">最大17日</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">最大25日</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">最大30日</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">最大25日（太陽光で51日）</td></tr>
-<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">GPS高精度モード</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">42時間</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">26時間</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">38時間</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">50時間</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">41時間</td></tr>
-<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">Bluetooth通話</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">×</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">○</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">○</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">○</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">○</td></tr>
-<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">懐中電灯</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">×</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">○</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">○</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">○</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">○</td></tr>
-<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">地図ナビ</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">取り込みと案内のみ</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">ルート作成・検索・自動リルート</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">ルート作成・検索・自動リルート</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">ルート作成・検索・自動リルート＋地図入り</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">ルート作成・検索・自動リルート＋地図入り</td></tr>
-<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">ダイビング</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">フリーダイビング45m</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">フリー・スクーバ45m</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">フリー・スクーバ45m</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">フリー・スクーバ45m</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">フリーダイビング50m・スクーバ</td></tr>
-</table>
-</div>
-
-※重さはメーカー公表値で、T-Rex Ultra 2はバンド込み、T-Rex Dual Solarは本体のみの重さです。
-
-## 違いが出るのはこの4つ
-
-### 電池の持ち
-
-一番長く持つのはT-Rex Ultra 2で、バッテリー容量は870mAh、通常使用で最大30日、GPSの高精度モードで50時間です。次がT-Rex 3で、通常使用27日、GPSは42時間です。一番安いモデルが、T-Rex 3 Pro 48mm（25日・38時間）より長く持つ計算になります。
-
-T-Rex Dual Solarは太陽光なしでは25日で、T-Rex 3 Pro 44mmは17日と、5モデルの中で一番短くなります。
-
-Dual Solarは太陽光で延びるのが特徴で、表側のソーラーパネルで34日、裏側のパネルに日光を当てる条件では51日まで延びるとされています。ただしメーカー自身が、ソーラー充電はケーブル充電の代わりにはならないと案内しています。
-
-### 画面と素材
-
-T-Rex 3だけがゴリラガラス（最大2,000nit）とステンレスのベゼルで、他の4モデルはサファイアガラス（最大3,000nit）とグレード5チタンのベゼル・ボタンです。
-
-Dual Solarはケースが51.4mmと一番大きいのに、画面は1.32インチと小さめです。画面の周りにソーラーパネルがあるためで、地図を大きく見たい場合には向きません。
-
-### 通話と懐中電灯
-
-スピーカーと懐中電灯があるのは、T-Rex 3 Pro 44mm、T-Rex 3 Pro 48mm、T-Rex Ultra 2、T-Rex Dual Solarの4モデルです。T-Rex 3にはマイクだけがあり、時計での通話はできません。
-
-### 地図ナビの充実度
-
-オフラインマップ自体は全モデルにありますが、T-Rex 3はルートの取り込みとターンバイターンの案内までで、時計の上でルートを作ったり、目的地を検索したり、道を外れたときの自動リルートはありません。Pro以上ではこれらが使えます。Ultra 2とDual Solarは、ベースマップが最初から入っています。
-
-このほかの違いとして、ダイビングはT-Rex 3がフリーダイビング45mまで、ProとUltra 2はスクーバダイビング45mまで、Dual Solarはフリーダイビング50mまで対応します。バンドはT-Rex 3だけが交換に専用工具が要り、他はクイックリリースです。幅もモデルごとに20mm、22mm、26mmと違います。
-
-## モデルごとの向き・不向き
 
 ### T-Rex 3（セール価格30,318円）
 
@@ -119,6 +88,70 @@ Dual Solarはケースが51.4mmと一番大きいのに、画面は1.32インチ
 <AffiliateCard url="https://www.amazon.co.jp/dp/B0HJSPH4L7/ref=cm_sw_r_as_gl_apa_gl_i_dl_C3TWKVXTC12HWF2VVH2X?linkCode=ml1&tag=workbenchnote-22&linkId=13b72c9749d3752da90cd2b441a46277" image="/images/amazon-trex-dual-solar.webp" title="Amazfit T-Rex Dual Solar スマートウォッチ" buttonText="Amazonで詳細を見る ▶" />
 </div>
 
+## 5モデルに共通している部分
+
+どのモデルも、デュアルバンド対応の6衛星測位、オフラインマップ、心拍・血中酸素・ストレス・皮膚温を測るセンサー、気圧高度計とコンパス、10ATM防水を備えています。音声アシスタントのZepp Flowは日本語に対応し、YAMAPやヤマレコで作ったルートの取り込みも全モデルでできます。
+
+土台の部分は5モデルで共通しているため、選ぶときに見るのは次の違いです。
+
+## 5モデルの比較表
+
+主な仕様を一覧にしました。価格は2026年11月29日に確認したセール価格です。
+
+<div style="overflow-x: auto; margin: 32px 0;">
+<table style="border-collapse: collapse; width: 100%; min-width: 720px; font-size: 13px;">
+<tr><th style="background:#14213D;color:#fff;border:1px solid #14213D;padding:8px 10px;text-align:center;white-space:nowrap;"></th><th style="background:#14213D;color:#fff;border:1px solid #14213D;padding:8px 10px;text-align:center;white-space:nowrap;">T-Rex 3</th><th style="background:#14213D;color:#fff;border:1px solid #14213D;padding:8px 10px;text-align:center;white-space:nowrap;">T-Rex 3 Pro 44mm</th><th style="background:#14213D;color:#fff;border:1px solid #14213D;padding:8px 10px;text-align:center;white-space:nowrap;">T-Rex 3 Pro 48mm</th><th style="background:#14213D;color:#fff;border:1px solid #14213D;padding:8px 10px;text-align:center;white-space:nowrap;">T-Rex Ultra 2</th><th style="background:#14213D;color:#fff;border:1px solid #14213D;padding:8px 10px;text-align:center;white-space:nowrap;">T-Rex Dual Solar</th></tr>
+<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">セール価格</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">30,318円</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">41,781円から</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">45,518円</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">68,318円</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">98,818円</td></tr>
+<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">定価</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">39,900円</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">54,980円</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">59,900円</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">89,900円</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">109,800円</td></tr>
+<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">ケース径</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">48.5mm</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">44.8mm</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">48mm</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">51mm</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">51.4mm</td></tr>
+<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">重さ</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">68.3g</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">46.8g</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">52g</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">89.2g</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">69g</td></tr>
+<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">画面サイズ</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">1.5インチ</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">1.32インチ</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">1.5インチ</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">1.5インチ</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">1.32インチ</td></tr>
+<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">解像度</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">480×480</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">466×466</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">480×480</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">480×480</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">466×466</td></tr>
+<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">最大輝度</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">2,000nit</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">3,000nit</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">3,000nit</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">3,000nit</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">3,000nit</td></tr>
+<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">ガラス</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">ゴリラガラス</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">サファイア</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">サファイア</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">サファイア</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">サファイア</td></tr>
+<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">ベゼル</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">ステンレス</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">チタン</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">チタン</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">チタン</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">チタン</td></tr>
+<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">バッテリー容量</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">700mAh</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">500mAh</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">700mAh</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">870mAh</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">660mAh</td></tr>
+<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">電池（通常使用）</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">最大27日</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">最大17日</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">最大25日</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">最大30日</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">最大25日（太陽光で51日）</td></tr>
+<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">GPS高精度モード</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">42時間</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">26時間</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">38時間</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">50時間</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">41時間</td></tr>
+<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">Bluetooth通話</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">×</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">○</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">○</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">○</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">○</td></tr>
+<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">懐中電灯</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">×</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">○</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">○</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">○</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">○</td></tr>
+<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">地図ナビ</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">取り込みと案内のみ</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">ルート作成・検索・自動リルート</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">ルート作成・検索・自動リルート</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">ルート作成・検索・自動リルート＋地図入り</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">ルート作成・検索・自動リルート＋地図入り</td></tr>
+<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">ダイビング</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">フリーダイビング45m</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">フリー・スクーバ45m</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">フリー・スクーバ45m</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">フリー・スクーバ45m</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">フリーダイビング50m・スクーバ</td></tr>
+<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">ストレージ</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">約26GB</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">約26GB</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">約26GB</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">64GB</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">64GB</td></tr>
+<tr><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:left;font-weight:bold;background:#fbf0dd;white-space:nowrap;">バンド</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">22mm・専用工具</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">20mm・クイックリリース</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">22mm・クイックリリース</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">26mm・クイックリリース</td><td style="border:1px solid #d8cfc0;padding:8px 10px;text-align:center;">26mm・クイックリリース</td></tr>
+</table>
+</div>
+
+※重さはメーカー公表値で、T-Rex Ultra 2はバンド込み、T-Rex Dual Solarは本体のみの重さです。
+
+## バッテリーの持ちを比べる
+
+![通常使用のバッテリー持続時間の比較](/images/trex-battery-chart.webp)
+
+一番長く持つのはT-Rex Ultra 2で、通常使用で最大30日、GPSの高精度モードで50時間です。次がT-Rex 3で、通常使用27日、GPSは42時間です。一番安いモデルが、T-Rex 3 Pro 48mm（25日・38時間）より長く持つ計算になります。
+
+T-Rex 3 Pro 44mmは17日と、5モデルの中で一番短くなります。小さいケースに500mAhのバッテリーのためで、小ささとの交換条件です。
+
+T-Rex Dual Solarは太陽光なしでは25日で、Ultra 2より短くなります。太陽光が当たる条件での延び方は、次の節で説明します。
+
+## 価格の段差で何が変わるか
+
+T-Rex 3からT-Rex 3 Proへ上がると、サファイアガラスとチタンのベゼル、スピーカーでの通話、懐中電灯、時計の上でルートを作る本格的な地図ナビ、スクーバダイビングへの対応が付きます。逆に、電池の持ちは少し短くなります。画面の解像度は同じ480×480で、最大輝度は2,000nitから3,000nitに上がります。
+
+T-Rex 3 Pro 48mmからT-Rex Ultra 2へ上がると、バッテリーが870mAhに増えて持ち時間が一番長くなり、ストレージは64GB、背面までチタンになります。ケースは51mmに大きくなり、重さもバンド込み89.2gになります。センサーや地図ナビの機能はProと同じです。
+
+T-Rex Ultra 2からT-Rex Dual Solarへ上がると、付くのは太陽光充電だけです。バッテリー容量は660mAhに減り、GPSの高精度モードは41時間、画面は51.4mmのケースに1.32インチ（466×466）になります。
+
+## Dual Solarの太陽光充電の仕組み
+
+Dual Solarのソーラーパネルは表と裏の両方にあります。表側は画面の周りにあり、腕に付けたまま充電できます。裏側はガラスセラミックの裏蓋にあり、外して裏向きに日光へ当てると、表側の約2倍の面積で充電できます。
+
+メーカーの公表値では、50,000ルクスの日光に1日3時間当てる条件で、通常使用の持ち時間が25日から34日（表側）、51日（裏側）まで延びます。アウトドア向けの節電モードでは、裏側の充電で最大180日とされています。ただしメーカー自身が、ソーラー充電はケーブル充電の代わりにはならないと案内しています。日光の当たらない生活では、この差は出ません。
+
+## 日本で使うときの注意点
+
+心電図（ECG）は、5モデルとも搭載していません。Suicaなどの交通系ICやタッチ決済も、日本では使えません。決済機能のZepp Payは欧州向けのサービスです。この2つが目当てなら、T-Rexシリーズ以外から選ぶことになります。
+
 <SupportMessage />
 
 ## T-Rex 2から買い替えるなら
@@ -128,10 +161,6 @@ Dual Solarはケースが51.4mmと一番大きいのに、画面は1.32インチ
 買い替えで変わるのは、まず地図です。今の5モデルは全てオフラインマップとルート案内に対応します。キズの面では、Pro以上のサファイアガラスとチタンのベゼルが候補になります。
 
 私の場合は、価格で見るならブラックフライデーのT-Rex 3（30,318円）、キズの悩みまで含めるならT-Rex 3 Pro 48mm（45,518円）という見方になりました。どちらにするかはまだ決めていません。
-
-## どれにもないもの
-
-心電図（ECG）は、5モデルとも搭載していません。Suicaなどの交通系ICやタッチ決済も、日本では使えません。決済機能のZepp Payは欧州向けのサービスです。この2つが目当てなら、T-Rexシリーズ以外から選ぶことになります。
 
 ## まとめ
 
