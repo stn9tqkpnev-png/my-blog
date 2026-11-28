@@ -18,22 +18,22 @@ import RelatedArticle from "../../components/RelatedArticle.astro";
 
 <div style="border: 2px solid #14213D; border-radius: 12px; padding: 20px; margin: 32px 0; background: #ffffff;">
 <p style="font-weight: bold; margin: 4px 0 8px;">1. 主な使い方は？</p>
-<label style="display: block; margin: 6px 0;"><input type="radio" name="tq1" value="daily" /> 日常・ランニング中心</label>
-<label style="display: block; margin: 6px 0;"><input type="radio" name="tq1" value="mountain" /> 登山・トレイル</label>
-<label style="display: block; margin: 6px 0;"><input type="radio" name="tq1" value="ultra" /> ウルトラマラソン・長期縦走</label>
-<label style="display: block; margin: 6px 0;"><input type="radio" name="tq1" value="offgrid" /> 充電できない環境で数週間</label>
+<label class="tq-pill"><input type="radio" name="tq1" value="daily" /> 日常・ランニング中心</label>
+<label class="tq-pill"><input type="radio" name="tq1" value="mountain" /> 登山・トレイル</label>
+<label class="tq-pill"><input type="radio" name="tq1" value="ultra" /> ウルトラマラソン・長期縦走</label>
+<label class="tq-pill"><input type="radio" name="tq1" value="offgrid" /> 充電できない環境で数週間</label>
 <p style="font-weight: bold; margin: 18px 0 8px;">2. 腕の太さ・好みのサイズは？</p>
-<label style="display: block; margin: 6px 0;"><input type="radio" name="tq2" value="small" /> 腕が細め・小さい方がいい</label>
-<label style="display: block; margin: 6px 0;"><input type="radio" name="tq2" value="standard" /> 標準サイズでよい</label>
-<label style="display: block; margin: 6px 0;"><input type="radio" name="tq2" value="large" /> 大きくても構わない</label>
+<label class="tq-pill"><input type="radio" name="tq2" value="small" /> 腕が細め・小さい方がいい</label>
+<label class="tq-pill"><input type="radio" name="tq2" value="standard" /> 標準サイズでよい</label>
+<label class="tq-pill"><input type="radio" name="tq2" value="large" /> 大きくても構わない</label>
 <p style="font-weight: bold; margin: 18px 0 8px;">3. 時計での通話（スピーカー）と懐中電灯は？</p>
-<label style="display: block; margin: 6px 0;"><input type="radio" name="tq3" value="both" /> 両方ほしい</label>
-<label style="display: block; margin: 6px 0;"><input type="radio" name="tq3" value="either" /> どちらかあればよい</label>
-<label style="display: block; margin: 6px 0;"><input type="radio" name="tq3" value="none" /> 要らない</label>
+<label class="tq-pill"><input type="radio" name="tq3" value="both" /> 両方ほしい</label>
+<label class="tq-pill"><input type="radio" name="tq3" value="either" /> どちらかあればよい</label>
+<label class="tq-pill"><input type="radio" name="tq3" value="none" /> 要らない</label>
 <p style="font-weight: bold; margin: 18px 0 8px;">4. ダイビングでの使用は？</p>
-<label style="display: block; margin: 6px 0;"><input type="radio" name="tq4" value="scuba" /> スクーバもする</label>
-<label style="display: block; margin: 6px 0;"><input type="radio" name="tq4" value="free" /> フリーダイビングだけ</label>
-<label style="display: block; margin: 6px 0;"><input type="radio" name="tq4" value="none" /> しない</label>
+<label class="tq-pill"><input type="radio" name="tq4" value="scuba" /> スクーバもする</label>
+<label class="tq-pill"><input type="radio" name="tq4" value="free" /> フリーダイビングだけ</label>
+<label class="tq-pill"><input type="radio" name="tq4" value="none" /> しない</label>
 <button type="button" id="trex-quiz-btn" style="margin-top: 20px; background: #E8480C; color: #ffffff; border: none; border-radius: 999px; padding: 12px 32px; font-size: 16px; font-weight: bold; cursor: pointer;">結果を見る</button>
 <div id="trex-quiz-result" style="display: none; margin-top: 20px; padding: 16px; background: #FFF6EC; border-radius: 8px;"></div>
 </div>
@@ -48,6 +48,8 @@ import RelatedArticle from "../../components/RelatedArticle.astro";
 
 私が使っているT-Rex 2と初代のT-Rex Ultraは、現在の公式ラインナップには入っていません。新品で買えるのはこの5モデルです。
 
+<span id="model-trex3"></span>
+
 ### T-Rex 3（セール価格30,318円）
 
 価格と電池で選ぶモデルです。共通の土台は全部入りで、電池はPro 48mmより長く持ちます。通話と懐中電灯、サファイアガラスをあきらめる代わりに、セール価格ではPro 48mmより15,200円安くなります。
@@ -55,6 +57,8 @@ import RelatedArticle from "../../components/RelatedArticle.astro";
 <div style="margin: 40px 0; text-align: center;">
 <AffiliateCard url="https://link.amazon/B0eCn4zla" image="/images/amazon-trex3.avif" title="Amazfit T-Rex 3 スマートウォッチ" buttonText="Amazonで詳細を見る ▶" />
 </div>
+
+<span id="model-pro44"></span>
 
 ### T-Rex 3 Pro 44mm（セール価格41,781円から）
 
@@ -64,6 +68,8 @@ import RelatedArticle from "../../components/RelatedArticle.astro";
 <AffiliateCard url="https://www.amazon.co.jp/dp/B0FMYH43V6/ref=cm_sw_r_as_gl_apa_gl_i_dl_H3VGPABB1W78V6KFCKF3?linkCode=ml1&tag=workbenchnote-22&linkId=423a6b2484bbeb9c136e00eac0da70cf" image="/images/amazon-trex3-pro44.webp" title="Amazfit T-Rex 3 Pro 44mm スマートウォッチ" buttonText="Amazonで詳細を見る ▶" />
 </div>
 
+<span id="model-pro48"></span>
+
 ### T-Rex 3 Pro 48mm（セール価格45,518円）
 
 一通りそろった中心のモデルです。通話、懐中電灯、サファイアガラスとチタンのベゼル、本格的な地図ナビが入り、本体の重さは52gとT-Rex 3より軽くなります。迷ったときの基準になる1台です。
@@ -72,6 +78,8 @@ import RelatedArticle from "../../components/RelatedArticle.astro";
 <AffiliateCard url="https://www.amazon.co.jp/dp/B0G1MMBVXG/ref=cm_sw_r_as_gl_apa_gl_i_dl_H4PF51SH4PF9HYC0DDAZ?linkCode=ml1&tag=workbenchnote-22&linkId=a89840f6cba77ff71bf6494b96f1a12d" image="/images/amazon-trex3-pro48.webp" title="Amazfit T-Rex 3 Pro 48mm スマートウォッチ" buttonText="Amazonで詳細を見る ▶" />
 </div>
 
+<span id="model-ultra2"></span>
+
 ### T-Rex Ultra 2（セール価格68,318円）
 
 電池を最優先するモデルです。870mAhで通常使用30日、GPSの高精度モード50時間は5モデルで一番長く、ストレージは64GBで背面までチタンです。51mmでバンド込み89.2gと大きく重いので、手首との相性は分かれます。
@@ -79,6 +87,8 @@ import RelatedArticle from "../../components/RelatedArticle.astro";
 <div style="margin: 40px 0; text-align: center;">
 <AffiliateCard url="https://www.amazon.co.jp/dp/B0GGBPLR2B/ref=cm_sw_r_as_gl_apa_gl_i_dl_7X11DACZQ6TQNEQKVY5C?linkCode=ml1&tag=workbenchnote-22&linkId=d107a026a2922769d068734d796bd5b2" image="/images/amazon-trex-ultra2.webp" title="Amazfit T-Rex Ultra 2 スマートウォッチ" buttonText="Amazonで詳細を見る ▶" />
 </div>
+
+<span id="model-dual"></span>
 
 ### T-Rex Dual Solar（セール価格98,818円）
 
