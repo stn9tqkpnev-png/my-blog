@@ -37,7 +37,7 @@ import RelatedArticle from "../../components/RelatedArticle.astro";
 
 ## モデル一覧
 
-今買える6モデルです。本体だけの価格と、指紋解錠と遠隔操作まで揃えた場合の総額を並べています。
+今買える6モデルです。本体だけの価格と、本体に遠隔操作を足した価格、指紋解錠と遠隔操作まで揃えた場合の総額を並べています。
 
 <span id="model-sesame"></span>
 
@@ -112,6 +112,7 @@ import RelatedArticle from "../../components/RelatedArticle.astro";
 </thead>
 <tbody>
 <tr><td style="padding: 3px 4px; border: 1px solid #d8cfc0; font-weight: bold;">本体価格</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">5,478円（公式セール）</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">5,933円（Amazonセール）</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">17,980円</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">16,500円</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">32,800円（セット）</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">16,980円</td></tr>
+<tr><td style="padding: 3px 4px; border: 1px solid #d8cfc0; font-weight: bold;">本体＋遠隔の価格</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">8,206円</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">8,661円</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">23,960円（ハブミニMatter版込み）</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">21,450円</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">32,800円〜（Remo代は別）</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">16,980円〜（Threadルーター代は別）</td></tr>
 <tr><td style="padding: 3px 4px; border: 1px solid #d8cfc0; font-weight: bold;">指紋＋遠隔まで揃えた総額</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">13,134円</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">13,589円</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">31,980円（公式セット）</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">指紋なし（遠隔のみ21,450円）</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">指紋なし（32,800円〜）</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">22,980円（キーパッドセット）</td></tr>
 <tr><td style="padding: 3px 4px; border: 1px solid #d8cfc0; font-weight: bold;">月額費用</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">なし</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">なし</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">なし</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">なし</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">なし</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">なし</td></tr>
 <tr><td style="padding: 3px 4px; border: 1px solid #d8cfc0; font-weight: bold;">指紋</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">○（タッチ2 Pro別売）</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">○（タッチ2 Pro別売）</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">○（指紋認証パッド別売）</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">×</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">×</td><td style="padding: 3px 4px; border: 1px solid #d8cfc0;">○（キーパッドセット）</td></tr>
@@ -151,6 +152,14 @@ SESAME 6 Proの価格は公式ストアのセール価格、SESAME 5はAmazonの
 
 本体だけでも、アプリでの施錠と解錠、オートロック、手ぶら解錠（SESAMEとSADIOT）は使えます。SESAME 6 Proは公式ストアのセール価格で、Amazonでは7,617円ほどでした。Amazonで買う場合は、SESAME 5が本体だけなら一番安くなります。Aqara J200は本体だけだとHome Keyや指紋が使えず、Nature Lockは単品だと専用Keyのハンズフリーが使えないので、この2つはセットで考える方がいいです。
 
+## 本体と遠隔で使うなら
+
+指紋は要らないけど、外出先から締め忘れを確認したり、遠隔で開け閉めしたりしたい場合は、本体とハブの組み合わせになります。
+
+![本体と遠隔操作まで揃えた価格の比較](/images/smart-lock-remote-chart.webp)
+
+SESAMEはHub3が2,728円と安いので、本体と合わせても8,000円台で遠隔操作まで揃います。SwitchBotの23,960円は、一番安いハブミニMatter対応版（5,980円）を足した金額です。Aqara J200は、HomePod miniのようなThread対応のハブが家にあれば本体代だけで済むので16,980円から、Nature LockはNature Remoが家にあればセット代だけで済むので32,800円からになります。
+
 ## オートロックの方式の違い
 
 オートロックには、ドアが閉まったことを検知してから施錠するセンサー連動と、解錠してから決まった時間で施錠するタイマー式があります。センサー連動は、ドアが開いたままではサムターンが回らないので、閉めていないのに鍵だけ回ってしまうことが起きにくい方式です。
@@ -173,7 +182,7 @@ SwitchBotとSADIOTは検知用のマグネットが付属し、Nature Lockは開
 
 ## まとめ
 
-後付けスマートロックは、本体価格の差よりも、指紋パッドとハブの価格差が総額に効いていました。揃えた総額ではSESAME 6 Proの構成が一番安く、SESAME 5がそれに続いていました。電池の入手しやすさでは単3形のSwitchBot ロック Pro、手ぶら解錠と電池の持ちではNature Lock、iPhoneをかざして開ける形ではAqara J200と、重視する点で候補が変わります。オートロックはセンサー連動が基本になっていて、SESAMEだけセンサーが別売なので、買うときはセンサーまで含めて考えるのがよさそうです。月額費用はどれも必須ではありません。
+後付けスマートロックは、本体価格の差よりも、指紋パッドとハブの価格差が総額に効いていました。揃えた総額ではSESAME 6 Proの構成が一番安く、SESAME 5がそれに続いていました。遠隔操作だけを足した場合も順番は同じで、SESAME 6 Proが8,206円、SESAME 5が8,661円でした。電池の入手しやすさでは単3形のSwitchBot ロック Pro、手ぶら解錠と電池の持ちではNature Lock、iPhoneをかざして開ける形ではAqara J200と、重視する点で候補が変わります。オートロックはセンサー連動が基本になっていて、SESAMEだけセンサーが別売なので、買うときはセンサーまで含めて考えるのがよさそうです。月額費用はどれも必須ではありません。
 
 ## あわせて読みたい
 
