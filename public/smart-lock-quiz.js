@@ -21,27 +21,28 @@
 
   var MODELS = {
     sesame: { name: 'SESAME 6 Pro', price: '13,134円（指紋と遠隔まで揃えた総額・公式セール）', img: '/images/amazon-sesame6pro.webp', url: 'https://www.amazon.co.jp/dp/B0C22VNG6M/ref=cm_sw_r_as_gl_apa_gl_i_dl_B241QW81FHRQ82EDAYW1?linkCode=ml1&tag=workbenchnote-22&linkId=c3ce3b9e03285b0103078ea1201d9de5', anchor: '#model-sesame' },
+    sesame5: { name: 'SESAME 5', price: '13,589円（指紋と遠隔まで揃えた総額・Amazon価格）', img: '/images/sesame5.avif', url: 'https://www.amazon.co.jp/s?k=SESAME+5&tag=workbenchnote-22', anchor: '#model-sesame5' },
     switchbot: { name: 'SwitchBot ロック Pro', price: '31,980円（指紋と遠隔の公式セット）', img: '/images/amazon-switchbot-lockpro.webp', url: 'https://www.amazon.co.jp/dp/B0CK2CB93H/ref=cm_sw_r_as_gl_apa_gl_i_dl_3BM2F9Q3JWW020W3D3EK?linkCode=ml1&tag=workbenchnote-22&linkId=e3a2107f0ef80ed9b7753f6816d4fe82', anchor: '#model-switchbot' },
     sadiot: { name: 'SADIOT LOCK2', price: '16,500円（本体）', img: '/images/amazon-sadiot-lock2.webp', url: 'https://www.amazon.co.jp/dp/B0BGPP4532/ref=cm_sw_r_as_gl_apa_gl_i_T2845K1RXB3EYZVYX7M9?linkCode=ml1&tag=workbenchnote-22&linkId=234a503077cb9acc0ade195fca772c81', anchor: '#model-sadiot' },
     nature: { name: 'Nature Lock セット', price: '32,800円（セット）', img: '/images/amazon-nature-lock.webp', url: 'https://www.amazon.co.jp/dp/B0GLH1XW2B/ref=cm_sw_r_as_gl_apa_gl_i_CZ853R2035TRFH2PTE5W?linkCode=ml1&tag=workbenchnote-22&linkId=bf94e0bc2d26d132e9e430c53b6e570e', anchor: '#model-nature' },
     aqara: { name: 'Aqara スマートロック J200', price: '22,980円（キーパッドセット）', img: '/images/amazon-aqara-j200.webp', url: 'https://www.amazon.co.jp/dp/B0GGGQZHJ6/ref=cm_sw_r_as_gl_apa_gl_i_dl_65WT1775BN5RVWN2TANS?linkCode=ml1&tag=workbenchnote-22&linkId=bdf878085a17fdabc7d409aca56fe4b8', anchor: '#model-aqara' }
   };
-  var ORDER = ['sesame', 'switchbot', 'nature', 'sadiot', 'aqara'];
+  var ORDER = ['sesame', 'sesame5', 'switchbot', 'nature', 'sadiot', 'aqara'];
   var SCORE = {
     lq1: {
-      finger: { sesame: 3, switchbot: 3, sadiot: -99, nature: -99, aqara: 3 },
-      handsfree: { sesame: 2, switchbot: -1, sadiot: 2, nature: 3, aqara: 0 },
-      phone: { sesame: 2, switchbot: 1, sadiot: 1, nature: 1, aqara: 1 },
-      homekey: { sesame: -99, switchbot: -99, sadiot: -99, nature: -99, aqara: 6 }
+      finger: { sesame: 3, sesame5: 3, switchbot: 3, sadiot: -99, nature: -99, aqara: 3 },
+      handsfree: { sesame: 2, sesame5: 2, switchbot: -1, sadiot: 2, nature: 3, aqara: 0 },
+      phone: { sesame: 2, sesame5: 2, switchbot: 1, sadiot: 1, nature: 1, aqara: 1 },
+      homekey: { sesame: -99, sesame5: -99, switchbot: -99, sadiot: -99, nature: -99, aqara: 6 }
     },
     lq2: {
-      remote: { sesame: 1, switchbot: 1, sadiot: 1, nature: 0, aqara: 1 },
-      noremote: { sesame: 0, switchbot: 0, sadiot: 1, nature: 1, aqara: 0 }
+      remote: { sesame: 1, sesame5: 1, switchbot: 1, sadiot: 1, nature: 0, aqara: 1 },
+      noremote: { sesame: 0, sesame5: 0, switchbot: 0, sadiot: 1, nature: 1, aqara: 0 }
     },
     lq3: {
-      price: { sesame: 3, switchbot: 0, sadiot: 1, nature: -1, aqara: 1 },
-      battery: { sesame: 1, switchbot: 2, sadiot: 0, nature: 2, aqara: 1 },
-      trust: { sesame: 1, switchbot: 2, sadiot: 2, nature: 1, aqara: 0 }
+      price: { sesame: 3, sesame5: 2, switchbot: 0, sadiot: 1, nature: -1, aqara: 1 },
+      battery: { sesame: 1, sesame5: 1, switchbot: 2, sadiot: 0, nature: 2, aqara: 1 },
+      trust: { sesame: 1, sesame5: 3, switchbot: 2, sadiot: 2, nature: 1, aqara: 0 }
     }
   };
 
@@ -57,6 +58,16 @@
         battery: '電池は公称で500日以上持ちます',
         trust: '日本で長く売られているシリーズです',
         extra: '本体が小さく、ドアの形を選ばない作りです'
+      },
+      sesame5: {
+        finger: '指紋と暗証番号はタッチ2 Proで使えて、ICカードにも対応します',
+        handsfree: 'スマホを持って近づくと開く、手ぶら解錠があります',
+        phone: 'アプリとApple Watchで開けられます',
+        remote: 'Hub3を足すと、外出先からも施錠と解錠ができます',
+        price: '指紋と遠隔まで揃えて13,589円と、SESAME 6 Proに次ぐ安さです',
+        battery: '電池は公称で1年以上持ちます',
+        trust: '2023年から売られているモデルで、筆者も3年使っています',
+        extra: '比べた中で一番小さくて軽い本体です'
       },
       switchbot: {
         finger: '指紋認証パッドで、指紋と暗証番号とNFCカードが使えます',
