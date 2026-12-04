@@ -7,6 +7,7 @@ import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import { getCollection } from 'astro:content';
 import Header from '../components/Header.astro';
+import RakutenWidget from "../components/RakutenWidget.astro";
 
 type Props = CollectionEntry<'blog'>['data'];
 
@@ -107,6 +108,7 @@ const schema = {
 						<hr />
 					</div>
 			<slot />
+			<RakutenWidget />
 
 <section style="margin-top: 60px; margin-bottom: 40px;">
 <h2 style="font-size: 20px; border-left: 6px solid var(--brand-orange); padding-left: 10px; margin-bottom: 20px; font-weight: bold;">最新記事一覧</h2>
