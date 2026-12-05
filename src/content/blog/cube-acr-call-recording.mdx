@@ -11,15 +11,15 @@ import RelatedArticle from "../../components/RelatedArticle.astro";
 
 **Xperia SO-51C（Android 14）でCube ACRを使ったところ、通常通話の両方の声が録れた音源はVoice recognitionだけでした。この設定でも、車のBluetoothハンズフリー通話は録れていませんでした。**
 
-通話の録音がしたくて、Cube ACRを入れました。補助アプリまで入れて録音できる形にしてから試すと、録音ファイルは作られるのに、再生しても自分の声も相手の声も入っていませんでした。設定を変えては通話して確かめる、を繰り返して、最後に残ったのがVoice recognitionでした。
+通話の録音がしたくて、Cube ACRを入れました。補助アプリまで入れて録音できるようにしてから試すと、録音ファイルは作られるのに、再生しても自分の声も相手の声も入っていませんでした。設定を変えては通話して確かめる、を繰り返して、最後に残ったのがVoice recognitionでした。
 
 ## 今のAndroidでは、アプリが通話の音を直接録れない
 
-今のAndroidでは、普通のアプリが通話の音声を直接録ることはできません。Android 10で通話中の録音は原則として塞がれ、その後使われていたアクセシビリティを使う方法も、2022年5月11日のGoogle Playのポリシー変更で、Playで配るアプリでは使えなくなりました。Cube ACRに補助アプリが要るのは、このためです。最初から入っている電話アプリは対象外で、制限を受けるのは後から入れるアプリです。
+今のAndroidでは、普通のアプリが通話の音声を直接録ることはできません。Android 10で通話中の録音は原則として塞がれ、その後使われていたアクセシビリティを使う方法も、2022年5月11日のGoogle Playのポリシー変更で、Playで配布されるアプリでは使えなくなりました。Cube ACRに補助アプリが要るのは、このためです。最初から入っている電話アプリは対象外で、制限を受けるのは後から入れるアプリです。
 
 ## 本体だけでは終わらなくて、補助アプリまで入れた
 
-Cube ACRは、Google Playから入れる本体だけでは完結しません。まずGoogle Playで本体をインストールします。次に、補助アプリのCube ACR Helperを、公式サイトで案内されている方法で追加します。この補助アプリはGoogle Playにはなく、外部から入れる形です。ファイルから入れる場合は、途中でその入手元からのインストールを許可する画面が出ます。
+Cube ACRは、Google Playから入れる本体だけでは使えるようにはなりません。まずGoogle Playで本体をインストールします。次に、補助アプリのCube ACR Helperを、公式サイトで案内されている方法で追加します。この補助アプリはGoogle Playにはなく、外部から入れることになります。ファイルから入れる場合は、途中でその入手元からのインストールを許可する画面が出ます。
 
 <a href="https://play.google.com/store/apps/details?id=com.catalinagroup.callrecorder" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:space-between; gap:8px; box-sizing:border-box; width:100%; max-width:400px; margin:16px auto; padding:6px 8px; background:#fff; border:2px solid #1A2240; border-bottom-width:3px; border-radius:999px; text-decoration:none!important; color:#1A2240!important;">
   <div style="flex:none; width:32px; height:32px; border-radius:9px; border:1px solid rgba(26,34,64,.15); background:#fff; overflow:hidden; margin:0; padding:0; box-sizing:border-box;">
@@ -33,11 +33,11 @@ Cube ACRは、Google Playから入れる本体だけでは完結しません。�
   <div style="flex:none; background:linear-gradient(180deg,#ffb03a,#f07d0a); color:#fff; font-size:13px; font-weight:700; padding:7px 14px; border-radius:999px; box-shadow:inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(0,0,0,.18);">入手</div>
 </a>
 
-補助アプリを開くと、必要な権限の許可を求められます。案内に沿って許可を進めると、App Connectorを有効にする画面になります。そこからアクセシビリティの設定へ移り、「ダウンロード済みのアプリ」または「インストール済みのサービス」の中にある「Cube ACR app connectorを使う」をオンにします。Android 13以降では、このスイッチが制限付き設定のために押せないことがあります。その場合は、設定のアプリ情報でCube ACR Helperを開き、メニューから制限付き設定を許可してから、アクセシビリティの画面に戻ります。
+補助アプリを開くと、必要な権限の許可を求められます。案内に沿って許可を進めると、App Connectorを有効にする画面になります。そこからアクセシビリティの設定へ移り、「ダウンロード済みのアプリ」または「インストール済みのサービス」の中にある「Cube ACR app connectorを使う」をオンにします。Android 13以降では、このスイッチが制限付き設定のために押せないことがあります。その場合は、設定からCube ACR Helperのアプリ情報を開き、メニューから制限付き設定を許可してから、アクセシビリティの画面に戻ります。
 
 ## 音源は7つあって、録れたのは1つだけでした
 
-録音設定のオーディオソースには、Voice communication、Voice communication（software）、Voice call、Voice call（software）、Voice recognition、Voice recognition（software）、マイクロフォンの7つがあります。初期のままの音源では声が入らなかったので、この7つを1つずつ、117の時報に掛けて試しました。結果は、Voice recognition以外では自分の声も相手の声も録音できませんでした。7つのうち6つは空振りでした。音源の当たり外れは端末によって違うようなので、ここでの結果はこの端末での話です。
+録音設定のオーディオソースには、Voice communication、Voice communication（software）、Voice call、Voice call（software）、Voice recognition、Voice recognition（software）、マイクロフォンの7つがあります。初期のままの音源では声が入らなかったので、この7つを1つずつ、117の時報に掛けて試しました。結果は、Voice recognition以外では自分の声も相手の声も録音できませんでした。7つのうち6つは空振りでした。合う音源は端末によって違うようなので、ここでの結果はこの端末での話です。
 
 ![Cube ACRの録音設定で選べるオーディオソースの一覧。Voice recognitionが選ばれている](/images/cube-acr-audio-source.webp)
 
@@ -47,11 +47,11 @@ Cube ACRは、Google Playから入れる本体だけでは完結しません。�
 
 Voice recognitionに設定して端末で通話したところ、録音ファイルが自動で作られていました。再生すると、自分の声も相手の声も入っていました。通話のたびに操作しなくても、始まりから終わりまで残っています。
 
-自分の端末で試すときは、まずVoice recognitionから試すと早いです。それで録れない場合は、残りの音源を1つずつ切り替えて試す形になります。試すときの通話は、117の時報に掛けると相手に迷惑をかけずに確かめられます。
+自分の端末で試すときは、まずVoice recognitionから試すと早いです。それで録れない場合は、残りの音源を1つずつ切り替えて試すことになります。試すときの通話は、117の時報に掛けると相手に迷惑をかけずに確かめられます。
 
 ## 車の中では、最後まで録れませんでした
 
-車のBluetoothハンズフリーで通話したときも、録音ファイル自体は作られていました。ただ、再生しても自分の声も相手の声も入っていませんでした。Bluetooth通話では、相手の声は車のスピーカーから出て、自分の声は車のマイクが拾います。音がスマホ本体のマイクとスピーカーを通らないので、アプリ側に声が届かない形です。設定の問題というより、音の通り道の違いです。
+車のBluetoothハンズフリーで通話したときも、録音ファイル自体は作られていました。ただ、再生しても自分の声も相手の声も入っていませんでした。Bluetooth通話では、相手の声は車のスピーカーから出て、自分の声は車のマイクが拾います。音がスマホ本体のマイクとスピーカーを通らないので、アプリ側に声が届きません。設定の問題というより、音の通り道の違いです。
 
 録音設定には、有線またはBluetoothヘッドセットで行われた通話の自動録音を無効にする項目もあります。この項目はオフです。オフの状態でも録れなかったので、録れなかった理由はこの設定ではありません。
 
