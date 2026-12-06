@@ -41,12 +41,12 @@ const rest = items.slice(1);
         </article>
       )}
       {rest.map((it, i) => (
-        <article class={"wn-item wn-row" + (i < 5 ? "" : " wn-hidden")}>
+        <article class={"wn-item wn-row" + (i < 9 ? "" : " wn-hidden")}>
           <div class="wn-row-left"><div class="wn-meta-under"><span class={"wn-chip wn-" + it.cat.slug}>{it.cat.name}</span></div><a class="wn-row-img" href={"/blog/" + it.id + "/"}>{it.hero && <Image src={it.hero} alt={it.title} />}{it.isNew && <span class="wn-new wn-new-img">NEW</span>}</a></div>
           <div class="wn-row-body"><div class="wn-date">{it.dateText}</div><h3 class="wn-row-title"><a href={"/blog/" + it.id + "/"}>{it.title}</a></h3></div>
         </article>
       ))}
-      {rest.length > 5 && (<div id="wn-more-wrap" class="wn-more"><button id="wn-more-btn" class="btn-yellow" type="button" style="cursor: pointer; border: none;">もっと見る</button></div>)}
+      {rest.length > 9 && (<div id="wn-more-wrap" class="wn-more"><button id="wn-more-btn" class="btn-yellow" type="button" style="cursor: pointer; border: none;">もっと見る</button></div>)}
     </main>
     <aside class="sidebar">
       <div class="wn-box"><h3 class="wn-box-title">About</h3><p class="wn-about">Workbench Note へようこそ！ガジェット、技術、日常の記録を発信するマガジン型ブログです。</p></div>
@@ -66,7 +66,7 @@ const rest = items.slice(1);
     if (moreBtn) {
       moreBtn.addEventListener("click", () => {
         const hidden = document.querySelectorAll(".wn-row.wn-hidden");
-        for (let i = 0; i < hidden.length && i < 5; i++) { hidden[i].classList.remove("wn-hidden"); }
+        for (let i = 0; i < hidden.length && i < 10; i++) { hidden[i].classList.remove("wn-hidden"); }
         if (document.querySelectorAll(".wn-row.wn-hidden").length === 0) { const wrap = document.getElementById("wn-more-wrap"); if (wrap) wrap.style.display = "none"; }
       });
     }
