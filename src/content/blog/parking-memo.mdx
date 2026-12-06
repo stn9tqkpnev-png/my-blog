@@ -23,11 +23,11 @@ import RelatedArticle from "../../components/RelatedArticle.astro";
 
 仕組みは単純で、車のBluetooth接続が切れたときに、その場所を駐車位置として記録します。エンジンを切って車を降りるだけで、あとは何も操作しません。
 
-<img src="/images/parking-memo-main.webp" alt="駐車メモのメイン画面" style="display:block; width:100%; max-width:360px; height:auto; margin:16px auto; border-radius:12px;" />
+<img src="/images/parking-memo-main-v2.webp" alt="駐車メモのメイン画面" style="display:block; width:100%; max-width:360px; height:auto; margin:16px auto; border-radius:12px;" />
 
 記録したことは通知で分かりますが、音もバイブもないサイレント通知です。停めるたびに鳴ることはありません。自宅などの除外エリアを登録しておくと、その場所では記録も通知も残りません。常駐して位置を取り続ける作りではなく、Bluetoothが切れたときだけ動くので、電池の心配もほとんどありません。
 
-記録は履歴に残り、タップすると地図で場所を確認できます。
+記録は履歴に残ります。履歴をタップするとGoogleマップで場所が開いて、そのままナビもできます。
 
 <img src="/images/parking-memo-history.webp" alt="駐車位置の履歴一覧" style="display:block; width:100%; max-width:360px; height:auto; margin:16px auto; border-radius:12px;" />
 
@@ -35,7 +35,7 @@ import RelatedArticle from "../../components/RelatedArticle.astro";
 
 ## 自宅に着いたら、SESAMEが開くようにしました
 
-除外エリアには、URLを登録できます。私の場合は、SESAMEを解錠する仕組みのURLを自宅エリアに登録しています。解錠の仕組み自体は、[スマートウォッチでSESAMEを開ける記事](https://workbench-note.com/blog/sesame-watch-unlock/)で作ったGASの仕組みをそのまま使っています。
+除外エリアには、URLを登録できます。もともとSESAMEを開けるようにするために入れた機能で、それ以外の使い方は想定していません。私の場合は、SESAMEを解錠する仕組みのURLを自宅エリアに登録しています。解錠の仕組み自体は、[スマートウォッチでSESAMEを開ける記事](https://workbench-note.com/blog/sesame-watch-unlock/)で作ったGASの仕組みをそのまま使っています。
 
 アプリがやっているのは、登録したURLへ一度アクセスすることだけです（HTTPのGETリクエストです）。URLはhttpsの物を登録してください。
 
@@ -49,14 +49,14 @@ import RelatedArticle from "../../components/RelatedArticle.astro";
 
 ## 入れ方と、最初に要る設定
 
-Google Playには出していないので、APKファイルを直接ダウンロードしてインストールします。自分用に作った物の公開なので、インストールと利用は自己責任でお願いします。
+Google Playには出していないので、[GitHub](https://github.com/stn9tqkpnev-png/parking-memo)に置いたAPKファイルを直接ダウンロードしてインストールします。ソースコードも同じGitHubで公開しているので、中身を確認してから入れることもできます。自分用に作った物の公開なので、インストールと利用は自己責任でお願いします。
 
 <a href="https://github.com/stn9tqkpnev-png/parking-memo/releases/download/v1.0/parking-memo-v1.0.apk" rel="noopener" style="display:flex; align-items:center; justify-content:space-between; gap:8px; box-sizing:border-box; width:100%; max-width:400px; margin:16px auto; padding:6px 8px; background:#fff; border:2px solid #1A2240; border-bottom-width:3px; border-radius:999px; text-decoration:none!important; color:#1A2240!important;">
   <div style="flex:none; width:32px; height:32px; border-radius:9px; border:1px solid rgba(26,34,64,.15); background:#fff; overflow:hidden; margin:0; padding:0; box-sizing:border-box;">
     <img src="/images/parking-memo-icon.png" alt="駐車メモ" style="display:block; width:100%; height:100%; margin:0; padding:0; max-width:none;" />
   </div>
   <div style="font-size:14px; font-weight:700; color:#1A2240; white-space:nowrap; margin:0!important; padding:0; box-sizing:border-box; line-height:1.25!important;">駐車メモ v1.0</div>
-  <div style="flex:1; min-width:0; font-size:12px; color:#4a516b; white-space:nowrap; margin:0!important; padding:0; box-sizing:border-box; line-height:1!important;">Android用APK</div>
+  <div style="flex:1; min-width:0; font-size:12px; color:#4a516b; white-space:nowrap; margin:0!important; padding:0; box-sizing:border-box; line-height:1!important;">GitHub</div>
   <div style="flex:none; background: linear-gradient(to bottom, #FFD54F, #F5C542); box-shadow: inset 0 -3px 0 rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.1); color:#1A2240; font-size:13px; font-weight:700; padding:4px 14px!important; border:2px solid #1A2240; border-radius:999px; margin:0; box-sizing:border-box; line-height:1.25!important;">ダウンロード</div>
 </a>
 
@@ -67,7 +67,7 @@ Google Playには出していないので、APKファイルを直接ダウンロ
 1. 「1. 権限を許可する」で、Bluetoothと位置情報と通知を許可します。位置情報は「常に許可」にします
 2. 「2. 車のBluetoothを選ぶ」で、車の機器を選びます
 
-<img src="/images/parking-memo-bluetooth.webp" alt="車のBluetooth機器を選ぶ画面" style="display:block; width:100%; max-width:360px; height:auto; margin:16px auto; border-radius:12px;" />
+<img src="/images/parking-memo-bluetooth-v2.webp" alt="車のBluetooth機器を選ぶ画面" style="display:block; width:100%; max-width:360px; height:auto; margin:16px auto; border-radius:12px;" />
 
 3. 「3. 電池の最適化設定を開く」で、このアプリの電池の最適化を切ります。バックグラウンドで動き続けるために必要です
 4. 自宅などの除外エリアを、地図で登録します。SESAMEの解錠を使う場合は、解錠URLもここで登録します
@@ -76,7 +76,7 @@ Google Playには出していないので、APKファイルを直接ダウンロ
 
 無料の物には通知のうるささが残り、サブスクは割に合わない。結局、自分が欲しい形は自分で作るのが早かったです。
 
-対応はAndroid 8.0以降で、車側にBluetoothが必要です。記録は端末の中だけに保存され、外部に送るのは、登録した解錠URLへのアクセスと、地図を表示するときだけです。履歴は50件まで残ります。ソースコードは[GitHubで公開](https://github.com/stn9tqkpnev-png/parking-memo)しています。
+対応はAndroid 8.0以降で、車側にBluetoothが必要です。記録は端末の中だけに保存され、外部に送るのは、登録した解錠URLへのアクセスと、地図を表示するときだけです。履歴は50件まで残ります。
 
 個人が作った物なので、確認できているのは私の環境の範囲です。うまく動かない環境もあると思いますが、同じ不満を持っている人の役に立てば嬉しいです。
 
