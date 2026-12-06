@@ -37,7 +37,7 @@ import RelatedArticle from "../../components/RelatedArticle.astro";
 
 除外エリアには、URLを登録できます。もともとSESAMEを開けるようにするために入れた機能で、それ以外の使い方は想定していません。私の場合は、SESAMEを解錠する仕組みのURLを自宅エリアに登録しています。解錠の仕組み自体は、[スマートウォッチでSESAMEを開ける記事](https://workbench-note.com/blog/sesame-watch-unlock/)で作ったGASの仕組みをそのまま使っています。
 
-アプリがやっているのは、登録したURLへ一度アクセスすることだけです（HTTPのGETリクエストです）。URLはhttpsの物を登録してください。
+アプリがやっているのは、登録したURLへ一度アクセスすることだけです（HTTPのGETリクエストです）。登録するURLは、[スマートウォッチでSESAMEを開ける記事](https://workbench-note.com/blog/sesame-watch-unlock/)でZeppアプリの「HTTP」アプリに登録した物と同じで、末尾に「?action=unlock」を付けた解錠用のURLです。
 
 <img src="/images/parking-memo-zone.webp" alt="除外エリアの登録画面" style="display:block; width:100%; max-width:360px; height:auto; margin:16px auto; border-radius:12px;" />
 
@@ -70,7 +70,7 @@ Google Playには出していないので、[GitHub](https://github.com/stn9tqkp
 <img src="/images/parking-memo-bluetooth-v2.webp" alt="車のBluetooth機器を選ぶ画面" style="display:block; width:100%; max-width:360px; height:auto; margin:16px auto; border-radius:12px;" />
 
 3. 「3. 電池の最適化設定を開く」で、このアプリの電池の最適化を切ります。バックグラウンドで動き続けるために必要です
-4. 自宅などの除外エリアを、地図で登録します。SESAMEの解錠を使う場合は、解錠URLもここで登録します
+4. 自宅などの除外エリアを、地図で登録します。SESAMEの解錠を使う場合は、解錠URL（時計のアプリに登録した物と同じURL）もここで登録します
 
 ## 欲しかった物は、自分で作るのが早かったです
 
