@@ -6,6 +6,7 @@ heroImage: '../../assets/parking-memo-hero.webp'
 tags: ['駐車メモ', 'アプリ', 'SESAME']
 ---
 
+import AffiliateCard from "../../components/AffiliateCard.astro";
 import SupportMessage from "../../components/SupportMessage.astro";
 import RelatedArticle from "../../components/RelatedArticle.astro";
 
@@ -47,9 +48,9 @@ import RelatedArticle from "../../components/RelatedArticle.astro";
 
 <img src="/images/parking-memo-notification.webp" alt="SESAMEの解錠通知と駐車メモの通知" style="display:block; width:100%; max-width:480px; height:auto; margin:16px auto; border-radius:12px;" />
 
-## 入れ方と、最初に要る設定
+## インストール方法と初期設定
 
-Google Playには出していないので、[GitHub](https://github.com/stn9tqkpnev-png/parking-memo)に置いたAPKファイルを直接ダウンロードしてインストールします。ソースコードも同じGitHubで公開しているので、中身を確認してから入れることもできます。自分用に作った物の公開なので、インストールと利用は自己責任でお願いします。
+Google Playには出していないので、[GitHub](https://github.com/stn9tqkpnev-png/parking-memo)に置いたAPKファイルを直接ダウンロードしてインストールします。[ソースコード](https://github.com/stn9tqkpnev-png/parking-memo/blob/main/build_parking.sh)も同じGitHubで公開しているので、中身を確認してから入れることもできます。自分用に作った物の公開なので、インストールと利用は自己責任でお願いします。
 
 <a href="https://github.com/stn9tqkpnev-png/parking-memo/releases/download/v1.0/parking-memo-v1.0.apk" rel="noopener" style="display:flex; align-items:center; justify-content:space-between; gap:8px; box-sizing:border-box; width:100%; max-width:400px; margin:16px auto; padding:6px 8px; background:#fff; border:2px solid #1A2240; border-bottom-width:3px; border-radius:999px; text-decoration:none!important; color:#1A2240!important;">
   <div style="flex:none; width:32px; height:32px; border-radius:9px; border:1px solid rgba(26,34,64,.15); background:#fff; overflow:hidden; margin:0; padding:0; box-sizing:border-box;">
@@ -70,7 +71,7 @@ Google Playには出していないので、[GitHub](https://github.com/stn9tqkp
 <img src="/images/parking-memo-bluetooth-v2.webp" alt="車のBluetooth機器を選ぶ画面" style="display:block; width:100%; max-width:360px; height:auto; margin:16px auto; border-radius:12px;" />
 
 3. 「3. 電池の最適化設定を開く」で、このアプリの電池の最適化を切ります。バックグラウンドで動き続けるために必要です
-4. 自宅などの除外エリアを、地図で登録します。SESAMEの解錠を使う場合は、解錠URL（時計のアプリに登録した物と同じURL）もここで登録します
+4. 自宅などの除外エリアを、地図で登録します。範囲の円は、スライダーで半径を変えて調整できます。SESAMEの解錠を使う場合は、解錠URL（時計のアプリに登録した物と同じURL）もここで登録します
 
 ## 欲しかった物は、自分で作るのが早かったです
 
@@ -79,6 +80,10 @@ Google Playには出していないので、[GitHub](https://github.com/stn9tqkp
 対応はAndroid 8.0以降で、車側にBluetoothが必要です。記録は端末の中だけに保存され、外部に送るのは、登録した解錠URLへのアクセスと、地図を表示するときだけです。履歴は50件まで残ります。
 
 個人が作った物なので、確認できているのは私の環境の範囲です。うまく動かない環境もあると思いますが、同じ不満を持っている人の役に立てば嬉しいです。
+
+SESAMEの電池はCR123Aで、コンビニではほぼ買えないので、切れる前に用意しておくと安心です。
+
+<AffiliateCard url="https://www.amazon.co.jp/dp/B09GVSC3CK/ref=cm_sw_r_as_gl_apa_gl_i_1AE38G9WRHAY3DX7F1B4?linkCode=ml1&tag=workbenchnote-22&linkId=b6ba8ac30d9fcd0f5672189495749dd1" image="/images/sesame-mid-card.avif" title="SESAME用 交換電池（CR123A）" buttonText="Amazonで詳細を見る ▶" />
 
 <SupportMessage />
 
