@@ -20,11 +20,11 @@
   });
 
   var MODELS = {
-    trex3: { name: 'Amazfit T-Rex 3', price: '30,318円', img: '/images/amazon-trex3.avif', url: 'https://link.amazon/B0eCn4zla', anchor: '#model-trex3', nav: false, call: false, scuba: false },
-    pro44: { name: 'Amazfit T-Rex 3 Pro 44mm', price: '41,781円から', img: '/images/amazon-trex3-pro44.webp?v=2', url: 'https://www.amazon.co.jp/dp/B0FMYH43V6/ref=cm_sw_r_as_gl_apa_gl_i_dl_H3VGPABB1W78V6KFCKF3?linkCode=ml1&tag=workbenchnote-22&linkId=423a6b2484bbeb9c136e00eac0da70cf', anchor: '#model-pro44', nav: true, call: true, scuba: true },
-    pro48: { name: 'Amazfit T-Rex 3 Pro 48mm', price: '45,518円', img: '/images/amazon-trex3-pro48.webp?v=2', url: 'https://www.amazon.co.jp/dp/B0G1MMBVXG/ref=cm_sw_r_as_gl_apa_gl_i_dl_H4PF51SH4PF9HYC0DDAZ?linkCode=ml1&tag=workbenchnote-22&linkId=a89840f6cba77ff71bf6494b96f1a12d', anchor: '#model-pro48', nav: true, call: true, scuba: true },
-    ultra2: { name: 'Amazfit T-Rex Ultra 2', price: '68,318円', img: '/images/amazon-trex-ultra2.webp?v=2', url: 'https://www.amazon.co.jp/dp/B0GGBPLR2B/ref=cm_sw_r_as_gl_apa_gl_i_dl_7X11DACZQ6TQNEQKVY5C?linkCode=ml1&tag=workbenchnote-22&linkId=d107a026a2922769d068734d796bd5b2', anchor: '#model-ultra2', nav: true, call: true, scuba: true },
-    dual: { name: 'Amazfit T-Rex Dual Solar', price: '98,818円', img: '/images/amazon-trex-dual-solar.webp?v=2', url: 'https://www.amazon.co.jp/dp/B0HJSPH4L7/ref=cm_sw_r_as_gl_apa_gl_i_dl_C3TWKVXTC12HWF2VVH2X?linkCode=ml1&tag=workbenchnote-22&linkId=13b72c9749d3752da90cd2b441a46277', anchor: '#model-dual', nav: true, call: true, scuba: true }
+    trex3: { name: 'Amazfit T-Rex 3', price: '39,900円', img: '/images/amazon-trex3.avif', url: 'https://link.amazon/B0eCn4zla', anchor: '#model-trex3', nav: false, call: false, scuba: false },
+    pro44: { name: 'Amazfit T-Rex 3 Pro 44mm', price: '54,980円', img: '/images/amazon-trex3-pro44.webp?v=2', url: 'https://www.amazon.co.jp/dp/B0FMYH43V6/ref=cm_sw_r_as_gl_apa_gl_i_dl_H3VGPABB1W78V6KFCKF3?linkCode=ml1&tag=workbenchnote-22&linkId=423a6b2484bbeb9c136e00eac0da70cf', anchor: '#model-pro44', nav: true, call: true, scuba: true },
+    pro48: { name: 'Amazfit T-Rex 3 Pro 48mm', price: '59,900円', img: '/images/amazon-trex3-pro48.webp?v=2', url: 'https://www.amazon.co.jp/dp/B0G1MMBVXG/ref=cm_sw_r_as_gl_apa_gl_i_dl_H4PF51SH4PF9HYC0DDAZ?linkCode=ml1&tag=workbenchnote-22&linkId=a89840f6cba77ff71bf6494b96f1a12d', anchor: '#model-pro48', nav: true, call: true, scuba: true },
+    ultra2: { name: 'Amazfit T-Rex Ultra 2', price: '89,900円', img: '/images/amazon-trex-ultra2.webp?v=2', url: 'https://www.amazon.co.jp/dp/B0GGBPLR2B/ref=cm_sw_r_as_gl_apa_gl_i_dl_7X11DACZQ6TQNEQKVY5C?linkCode=ml1&tag=workbenchnote-22&linkId=d107a026a2922769d068734d796bd5b2', anchor: '#model-ultra2', nav: true, call: true, scuba: true },
+    dual: { name: 'Amazfit T-Rex Dual Solar', price: '109,800円', img: '/images/amazon-trex-dual-solar.webp?v=2', url: 'https://www.amazon.co.jp/dp/B0HJSPH4L7/ref=cm_sw_r_as_gl_apa_gl_i_dl_C3TWKVXTC12HWF2VVH2X?linkCode=ml1&tag=workbenchnote-22&linkId=13b72c9749d3752da90cd2b441a46277', anchor: '#model-dual', nav: true, call: true, scuba: true }
   };
   var ORDER = ['trex3', 'pro44', 'pro48', 'ultra2', 'dual'];
   var SCORE = {
@@ -103,14 +103,14 @@
     var w = MODELS[ranked[0]];
     var s = MODELS[ranked[1]];
     var rs = reasons(ranked[0], a);
-    var html = '<p style="margin:0 0 10px;">候補は <strong>' + w.name + '</strong> です（セール価格 ' + w.price + '）</p>';
+    var html = '<p style="margin:0 0 10px;">候補は <strong>' + w.name + '</strong> です（定価 ' + w.price + '）</p>';
     html += '<div class="tq-flex"><img src="' + w.img + '" alt="' + w.name + '" /><div>';
     rs.forEach(function (line) { html += '<p style="margin:0 0 6px;">・' + line + '</p>'; });
     html += '<p style="margin:10px 0 0;">' + btn(w.url, 'Amazonで詳細を見る ▶', '#FFC400', '#14213D') +
       '<a href="' + w.anchor + '" style="display:inline-block;background:#14213D;color:#ffffff;font-weight:bold;text-decoration:none;border-radius:8px;padding:10px 18px;margin:0 0 8px 0;">このモデルの説明を見る</a></p>';
     html += '</div></div>';
-    html += '<p style="margin:16px 0 0;padding-top:12px;border-top:1px solid #d8cfc0;">次点は <strong>' + s.name + '</strong>（セール価格 ' + s.price + '）です。 ' + btn(s.url, 'Amazonで詳細を見る ▶', '#FFC400', '#14213D') + '</p>';
-    html += '<p style="margin:8px 0 0;font-size:13px;">価格は2026年11月29日に確認したものです。</p>';
+    html += '<p style="margin:16px 0 0;padding-top:12px;border-top:1px solid #d8cfc0;">次点は <strong>' + s.name + '</strong>（定価 ' + s.price + '）です。 ' + btn(s.url, 'Amazonで詳細を見る ▶', '#FFC400', '#14213D') + '</p>';
+    html += '<p style="margin:8px 0 0;font-size:13px;">価格は定価です（2026年12月8日確認）。</p>';
     box.innerHTML = html;
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
