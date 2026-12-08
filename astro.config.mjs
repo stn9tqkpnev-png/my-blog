@@ -11,6 +11,7 @@ export default defineConfig({
     '/category/スマートホーム/': '/category/smarthome/',
     '/category/アプリ/': '/category/app/',
     '/category/買い物/': '/category/shopping/',
+    '/blog/trex3-blackfriday-sale/': '/blog/trex-series-comparison/',
   },
   image: { service: { entrypoint: 'astro/assets/services/noop' } },
   markdown: { processor: unified() },
