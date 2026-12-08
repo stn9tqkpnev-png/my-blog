@@ -12,7 +12,7 @@ import RelatedArticle from "../../components/RelatedArticle.astro";
 
 車を降りるだけで駐車位置が残って、自宅に帰れば鍵が開く。そんなアプリが欲しくて、自分で作りました。「駐車メモ」というアプリです。
 
-もともと自分用に作った物ですが、同じような物を探していた方がいたら、よかったら使ってみてください。
+もともと自分用に作った物ですが、同じような物を探していた方がいたら、よかったら使ってみてください。SESAMEを使っていない方でも、URLを登録しなければこの機能は使われないので、普通の駐車位置保存アプリとして使えます。
 
 ## 既存のアプリは、通知がうるさいか、サブスクでした
 
@@ -36,7 +36,7 @@ import RelatedArticle from "../../components/RelatedArticle.astro";
 
 ## 自宅に着いたら、SESAMEが開くようにしました
 
-除外エリアには、URLを登録できます。もともとSESAMEを開けるようにするために入れた機能で、それ以外の使い方は想定していません。私の場合は、SESAMEを解錠する仕組みのURLを自宅エリアに登録しています。解錠の仕組み自体は、[スマートウォッチでSESAMEを開ける記事](https://workbench-note.com/blog/sesame-watch-unlock/)で作ったGASの仕組みをそのまま使っています。
+除外エリアには、URLを登録できます。もともとSESAMEを開けるようにするために入れた機能で、それ以外の使い方は想定していません。URLを登録しなければこの機能は使われないので、駐車位置の保存だけのアプリとしても使えます。私の場合は、SESAMEを解錠する仕組みのURLを自宅エリアに登録しています。解錠の仕組み自体は、[スマートウォッチでSESAMEを開ける記事](https://workbench-note.com/blog/sesame-watch-unlock/)で作ったGASの仕組みをそのまま使っています。
 
 アプリがやっているのは、登録したURLへ一度アクセスすることだけです（HTTPのGETリクエストです）。登録するURLは、[スマートウォッチでSESAMEを開ける記事](https://workbench-note.com/blog/sesame-watch-unlock/)でZeppアプリの「HTTP」アプリに登録した物と同じで、末尾に「?action=unlock」を付けた解錠用のURLです。
 
