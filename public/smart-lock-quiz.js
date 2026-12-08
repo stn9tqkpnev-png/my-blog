@@ -21,7 +21,7 @@
 
   var MODELS = {
     sesame: { name: 'SESAME 6 Pro', price: '13,134円（指紋と遠隔まで揃えた総額・公式セール）', img: '/images/amazon-sesame6pro.webp', url: 'https://www.amazon.co.jp/dp/B0C22VNG6M/ref=cm_sw_r_as_gl_apa_gl_i_dl_B241QW81FHRQ82EDAYW1?linkCode=ml1&tag=workbenchnote-22&linkId=c3ce3b9e03285b0103078ea1201d9de5', anchor: '#model-sesame' },
-    sesame5: { name: 'SESAME 5', price: '13,589円（指紋と遠隔まで揃えた総額・Amazon価格）', img: '/images/sesame5.avif', url: 'https://www.amazon.co.jp/s?k=SESAME+5&tag=workbenchnote-22', anchor: '#model-sesame5' },
+    sesame5: { name: 'SESAME 5', price: '14,643円（指紋と遠隔まで揃えた総額・Amazon価格）', img: '/images/sesame5.avif', url: 'https://www.amazon.co.jp/s?k=SESAME+5&tag=workbenchnote-22', anchor: '#model-sesame5' },
     switchbot: { name: 'SwitchBot ロック Pro', price: '31,980円（指紋と遠隔の公式セット）', img: '/images/amazon-switchbot-lockpro.webp', url: 'https://www.amazon.co.jp/dp/B0CK2CB93H/ref=cm_sw_r_as_gl_apa_gl_i_dl_3BM2F9Q3JWW020W3D3EK?linkCode=ml1&tag=workbenchnote-22&linkId=e3a2107f0ef80ed9b7753f6816d4fe82', anchor: '#model-switchbot' },
     sadiot: { name: 'SADIOT LOCK2', price: '16,500円（本体）', img: '/images/amazon-sadiot-lock2.webp', url: 'https://www.amazon.co.jp/dp/B0BGPP4532/ref=cm_sw_r_as_gl_apa_gl_i_T2845K1RXB3EYZVYX7M9?linkCode=ml1&tag=workbenchnote-22&linkId=234a503077cb9acc0ade195fca772c81', anchor: '#model-sadiot' },
     nature: { name: 'Nature Lock セット', price: '32,800円（セット）', img: '/images/amazon-nature-lock.webp', url: 'https://www.amazon.co.jp/dp/B0GLH1XW2B/ref=cm_sw_r_as_gl_apa_gl_i_CZ853R2035TRFH2PTE5W?linkCode=ml1&tag=workbenchnote-22&linkId=bf94e0bc2d26d132e9e430c53b6e570e', anchor: '#model-nature' },
@@ -64,7 +64,7 @@
         handsfree: 'スマホを持って近づくと開く、手ぶら解錠があります',
         phone: 'アプリとApple Watchで開けられます',
         remote: 'Hub3を足すと、外出先からも施錠と解錠ができます',
-        price: '指紋と遠隔まで揃えて13,589円と、SESAME 6 Proに次ぐ安さです',
+        price: '指紋と遠隔まで揃えて14,643円と、SESAME 6 Proに次ぐ安さです',
         battery: '電池は公称で1年以上持ちます',
         trust: '2023年から売られているモデルで、筆者も3年使っています',
         extra: '比べた中で一番小さくて軽い本体です'
@@ -142,7 +142,7 @@
       '<a href="' + w.anchor + '" style="display:inline-block;background:#14213D;color:#ffffff;font-weight:bold;text-decoration:none;border-radius:8px;padding:10px 18px;margin:0 0 8px 0;">このモデルの説明を見る</a></p>';
     html += '</div></div>';
     html += '<p style="margin:16px 0 0;padding-top:12px;border-top:1px solid #d8cfc0;">次点は <strong>' + s.name + '</strong>（' + s.price + '）です。 ' + btn(s.url, 'Amazonで詳細を見る ▶', '#FFC400', '#14213D') + '</p>';
-    html += '<p style="margin:8px 0 0;font-size:13px;">価格は2026年11月30日に確認したものです。</p>';
+    html += '<p style="margin:8px 0 0;font-size:13px;">価格は2026年12月8日に確認したものです。</p>';
     box.innerHTML = html;
     box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
