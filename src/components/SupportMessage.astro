@@ -198,6 +198,37 @@
   .wn-like-icon { width: 27px; height: 27px; }
   .wn-like-icon svg { width: 16px; height: 16px; }
 }
+
+.wn-share-row.wn-fixed-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  z-index: 80;
+  box-sizing: border-box;
+  width: min(760px, calc(100vw - 16px));
+  margin: 0;
+  padding: 7px 10px;
+  border: 2px solid #14213d;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 8px 24px rgba(20, 33, 61, 0.22);
+  transform: translateX(-50%);
+}
+.wn-share-row.wn-fixed-bar .wn-share-menu {
+  top: auto;
+  bottom: calc(100% + 10px);
+}
+body:has(.wn-fixed-bar) {
+  padding-bottom: 84px;
+}
+@media (max-width: 480px) {
+  .wn-share-row.wn-fixed-bar {
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    padding: 6px 8px;
+    border-width: 1.5px;
+  }
+  body:has(.wn-fixed-bar) { padding-bottom: 72px; }
+}
 </style>
 
 
@@ -321,7 +352,12 @@
       });
     }
 
-    document.querySelectorAll('.wn-share-row').forEach(function (row) {
+    document.querySelectorAll('.wn-share-row').forEach(function (row, index) {
+      if (index === 0) {
+        row.classList.add('wn-fixed-bar');
+      } else {
+        row.style.display = 'none';
+      }
       if (row.dataset.wnReady === '1') return;
       row.dataset.wnReady = '1';
 
