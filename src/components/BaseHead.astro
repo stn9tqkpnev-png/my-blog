@@ -46,3 +46,15 @@ const { title, description, image = FallbackImage, schema } = Astro.props;
   gtag('js', new Date());
   gtag('config', 'G-70RQKLN2LT');
 </script>
+
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#14213D" />
+<link rel="apple-touch-icon" href="/icons/icon-192.png" />
+<script is:inline>
+  window.__wnInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', function (event) {
+    event.preventDefault();
+    window.__wnInstallPrompt = event;
+  });
+</script>
+
