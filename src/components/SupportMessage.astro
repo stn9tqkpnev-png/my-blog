@@ -135,9 +135,8 @@
 <script is:inline async preferred-sources-control="manual" src="https://news.google.com/swg/js/v1/publisher.js"></script>
 <script is:inline>
   (function () {
-    var row = document.querySelector('.wn-share-row');
-    if (!row || row.dataset.wnReady === '1') return;
-    row.dataset.wnReady = '1';
+    var rows = document.querySelectorAll('.wn-share-row');
+    if (!rows.length) return;
 
     var url = window.location.href.split('#')[0];
     var title = document.title.replace(/\s*\|\s*Workbench Note\s*$/, '');
@@ -146,56 +145,65 @@
       line: 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url),
       hatena: 'https://b.hatena.ne.jp/add?mode=confirm&url=' + encodeURIComponent(url) + '&title=' + encodeURIComponent(title)
     };
-    row.querySelectorAll('[data-wn-share]').forEach(function (link) {
-      var href = links[link.dataset.wnShare];
-      if (href) link.href = href;
-    });
 
-    var copyButton = row.querySelector('[data-wn-copy]');
-    if (copyButton) {
-      copyButton.addEventListener('click', function () {
-        function done() {
-          var old = copyButton.textContent;
-          copyButton.textContent = 'OK';
-          window.setTimeout(function () { copyButton.textContent = old; }, 1400);
-        }
-        function fallback() {
-          var area = document.createElement('textarea');
-          area.value = url;
-          area.setAttribute('readonly', '');
-          area.style.position = 'fixed';
-          area.style.opacity = '0';
-          document.body.appendChild(area);
-          area.select();
-          try { document.execCommand('copy'); } catch (e) {}
-          area.remove();
-          done();
-        }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(done).catch(fallback);
-        } else {
-          fallback();
-        }
+    if (!window.__wnPreferredSourceQueued) {
+      window.__wnPreferredSourceQueued = true;
+      window.__wnPreferredSource = null;
+      window.PREFERRED_SOURCE = window.PREFERRED_SOURCE || [];
+      window.PREFERRED_SOURCE.push(function (preferredSource) {
+        preferredSource.init({ theme: 'light', lang: 'ja', label: 'default' });
+        window.__wnPreferredSource = preferredSource;
       });
     }
 
-    window.__wnPreferredSource = null;
-    window.PREFERRED_SOURCE = window.PREFERRED_SOURCE || [];
-    window.PREFERRED_SOURCE.push(function (preferredSource) {
-      preferredSource.init({ theme: 'light', lang: 'ja', label: 'default' });
-      window.__wnPreferredSource = preferredSource;
-    });
+    rows.forEach(function (row) {
+      if (row.dataset.wnReady === '1') return;
+      row.dataset.wnReady = '1';
 
-    var googleButton = row.querySelector('[data-wn-google-favorite]');
-    if (googleButton) {
-      googleButton.addEventListener('click', function () {
-        if (window.__wnPreferredSource && window.__wnPreferredSource.addPreferredSource) {
-          window.__wnPreferredSource.addPreferredSource();
-        } else {
-          window.open('https://www.google.com/preferences/favorites?q=workbench-note.com', '_blank', 'noopener');
-        }
+      row.querySelectorAll('[data-wn-share]').forEach(function (link) {
+        var href = links[link.dataset.wnShare];
+        if (href) link.href = href;
       });
-    }
+
+      var copyButton = row.querySelector('[data-wn-copy]');
+      if (copyButton) {
+        var copyLabel = copyButton.textContent;
+        copyButton.addEventListener('click', function () {
+          function done() {
+            copyButton.textContent = 'OK';
+            window.setTimeout(function () { copyButton.textContent = copyLabel; }, 1400);
+          }
+          function fallback() {
+            var area = document.createElement('textarea');
+            area.value = url;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            area.remove();
+            done();
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(fallback);
+          } else {
+            fallback();
+          }
+        });
+      }
+
+      var googleButton = row.querySelector('[data-wn-google-favorite]');
+      if (googleButton) {
+        googleButton.addEventListener('click', function () {
+          if (window.__wnPreferredSource && window.__wnPreferredSource.addPreferredSource) {
+            window.__wnPreferredSource.addPreferredSource();
+          } else {
+            window.open('https://www.google.com/preferences/favorites?q=workbench-note.com', '_blank', 'noopener');
+          }
+        });
+      }
+    });
   })();
 </script>
 
