@@ -372,6 +372,7 @@
       var likeSlug = window.location.pathname.split('/').filter(Boolean).pop() || 'home';
       var likeKey = 'wn-like:' + window.location.pathname;
       var likeCount = 0;
+      try { likeCount = Number(window.localStorage.getItem('wn-like-count:' + window.location.pathname) || 0); } catch (e) {} /* wn-like-optimistic */
       var likePending = false;
       function likeButtons() {
         return Array.prototype.slice.call(document.querySelectorAll('[data-wn-like]'));
@@ -410,14 +411,28 @@
           if (likePending) return;
           likePending = true;
           var action = isLiked() ? 'unlike' : 'like';
+          var previousCount = likeCount;
+          try {
+            if (action === 'like') window.localStorage.setItem(likeKey, '1');
+            else window.localStorage.removeItem(likeKey);
+          } catch (e) {}
+          likeCount = Math.max(0, likeCount + (action === 'like' ? 1 : -1));
+          try { window.localStorage.setItem('wn-like-count:' + window.location.pathname, String(likeCount)); } catch (e) {}
+          renderLike();
           likeRequest(action, function (data) {
             likePending = false;
-            if (!data || !data.ok) return;
-            try {
-              if (action === 'like') window.localStorage.setItem(likeKey, '1');
-              else window.localStorage.removeItem(likeKey);
-            } catch (e) {}
+            if (!data || !data.ok) {
+              try {
+                if (action === 'like') window.localStorage.removeItem(likeKey);
+                else window.localStorage.setItem(likeKey, '1');
+              } catch (e) {}
+              likeCount = previousCount;
+              try { window.localStorage.setItem('wn-like-count:' + window.location.pathname, String(likeCount)); } catch (e) {}
+              renderLike();
+              return;
+            }
             likeCount = Number(data.count || 0);
+            try { window.localStorage.setItem('wn-like-count:' + window.location.pathname, String(likeCount)); } catch (e) {}
             renderLike();
           });
         });
@@ -426,6 +441,7 @@
       likeRequest('get', function (data) {
         if (data && data.ok) {
           likeCount = Number(data.count || 0);
+          try { window.localStorage.setItem('wn-like-count:' + window.location.pathname, String(likeCount)); } catch (e) {}
           renderLike();
         }
       });
