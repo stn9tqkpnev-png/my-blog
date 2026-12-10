@@ -584,11 +584,31 @@ body:has(.wn-fixed-bar) {
     document.querySelectorAll('.wn-share-row').forEach(function (row, index) {
       if (index === 0) {
         row.classList.add('wn-fixed-bar');
+        var lastScrollY = window.scrollY;
+        var fixedBarTimer = null;
         var updateFixedBar = function () {
-          row.classList.toggle('wn-fixed-visible', window.scrollY > 500);
+          var currentY = window.scrollY;
+          var delta = currentY - lastScrollY;
+          window.clearTimeout(fixedBarTimer);
+          if (currentY <= 500) {
+            row.classList.remove('wn-fixed-visible');
+          } else if (delta > 8) {
+            row.classList.remove('wn-fixed-visible');
+            fixedBarTimer = window.setTimeout(function () {
+              if (window.scrollY > 500) row.classList.add('wn-fixed-visible');
+            }, 700);
+          } else if (delta < -8) {
+            row.classList.add('wn-fixed-visible');
+          } else {
+            fixedBarTimer = window.setTimeout(function () {
+              if (window.scrollY > 500) row.classList.add('wn-fixed-visible');
+            }, 700);
+          }
+          lastScrollY = currentY;
         };
         window.addEventListener('scroll', updateFixedBar, { passive: true });
-        updateFixedBar();
+        if (window.scrollY > 500) row.classList.add('wn-fixed-visible');
+        /* wn-fixed-direction */
       } else {
         row.style.display = 'none';
       }
