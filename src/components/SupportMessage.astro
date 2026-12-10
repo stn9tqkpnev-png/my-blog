@@ -241,6 +241,31 @@
 @media (prefers-reduced-motion: reduce) {
   .wn-google-favorite::before { animation: none; }
 }
+
+/* wn-like-count-gas */
+.wn-like-icon {
+  width: auto !important;
+  min-width: 58px;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  gap: 5px;
+}
+.wn-like-count {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  color: #14213d;
+  min-width: 12px;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .wn-like-icon { min-width: 52px; padding: 0 9px !important; }
+  .wn-like-count { font-size: 13px; }
+}
+@media (max-width: 480px) {
+  .wn-like-icon { min-width: 46px; padding: 0 8px !important; gap: 4px; }
+  .wn-like-count { font-size: 12px; }
+}
 </style>
 
 
@@ -272,7 +297,7 @@
     <span>お気に入りに追加</span>
   </button>
   <button class="wn-like-icon" type="button" data-wn-like aria-label="この記事にいいね" aria-pressed="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.3.9 4.3 2.3C13 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.3.9 4.3 2.3C13 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg><span class="wn-like-count" data-wn-like-count>0</span>
   </button>
   <div class="wn-share-menu" data-wn-menu role="menu" hidden>
     <button type="button" role="menuitem" data-wn-native-share><span class="wn-menu-icon">↗</span>共有する</button>
@@ -323,26 +348,71 @@
       });
     });
 
-    document.querySelectorAll('[data-wn-like]').forEach(function (button) {
-      if (button.dataset.wnReady === '1') return;
-      button.dataset.wnReady = '1';
-      var key = 'wn-like:' + window.location.pathname;
-      function render() {
-        var liked = false;
-        try { liked = window.localStorage.getItem(key) === '1'; } catch (e) {}
-        button.classList.toggle('is-liked', liked);
-        button.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    /* wn-like-count-gas */
+    if (!window.__wnLikeCountReady) {
+      window.__wnLikeCountReady = true;
+      var likeEndpoint = 'https://script.google.com/macros/s/AKfycbxRAxp8p_nJz1nGDQKv_N_hg1V2BRffDXeTRxSHUyZYzh147O1_VE0w4vM5hIKt0cUaMg/exec';
+      var likeSlug = window.location.pathname.split('/').filter(Boolean).pop() || 'home';
+      var likeKey = 'wn-like:' + window.location.pathname;
+      var likeCount = 0;
+      var likePending = false;
+      function likeButtons() {
+        return Array.prototype.slice.call(document.querySelectorAll('[data-wn-like]'));
       }
-      render();
-      button.addEventListener('click', function () {
-        var liked = button.classList.contains('is-liked');
-        try {
-          if (liked) window.localStorage.removeItem(key);
-          else window.localStorage.setItem(key, '1');
-        } catch (e) {}
-        render();
+      function isLiked() {
+        try { return window.localStorage.getItem(likeKey) === '1'; } catch (e) { return false; }
+      }
+      function renderLike() {
+        var liked = isLiked();
+        likeButtons().forEach(function (button) {
+          button.classList.toggle('is-liked', liked);
+          button.setAttribute('aria-pressed', liked ? 'true' : 'false');
+          var countEl = button.querySelector('[data-wn-like-count]');
+          if (countEl) countEl.textContent = String(likeCount);
+        });
+      }
+      function likeRequest(action, done) {
+        var callback = '__wnLikeCb' + Date.now() + Math.floor(Math.random() * 100000);
+        var script = document.createElement('script');
+        var finished = false;
+        function finish(data) {
+          if (finished) return;
+          finished = true;
+          try { delete window[callback]; } catch (e) { window[callback] = undefined; }
+          script.remove();
+          done(data);
+        }
+        window[callback] = function (data) { finish(data); };
+        script.onerror = function () { finish(null); };
+        script.src = likeEndpoint + '?action=' + encodeURIComponent(action) + '&slug=' + encodeURIComponent(likeSlug) + '&callback=' + callback;
+        document.head.appendChild(script);
+        window.setTimeout(function () { finish(null); }, 15000);
+      }
+      likeButtons().forEach(function (button) {
+        button.addEventListener('click', function () {
+          if (likePending) return;
+          likePending = true;
+          var action = isLiked() ? 'unlike' : 'like';
+          likeRequest(action, function (data) {
+            likePending = false;
+            if (!data || !data.ok) return;
+            try {
+              if (action === 'like') window.localStorage.setItem(likeKey, '1');
+              else window.localStorage.removeItem(likeKey);
+            } catch (e) {}
+            likeCount = Number(data.count || 0);
+            renderLike();
+          });
+        });
       });
-    });
+      renderLike();
+      likeRequest('get', function (data) {
+        if (data && data.ok) {
+          likeCount = Number(data.count || 0);
+          renderLike();
+        }
+      });
+    }
 
     function closeMenus(except) {
       document.querySelectorAll('[data-wn-menu]').forEach(function (menu) {
