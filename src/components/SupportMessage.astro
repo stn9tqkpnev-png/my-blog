@@ -328,6 +328,64 @@ body:has(.wn-fixed-bar) {
 @media (prefers-reduced-motion: reduce) {
   .wn-share-row.wn-fixed-bar { transition: none; }
 }
+
+/* wn-fixed-bar-fit */
+.wn-share-row.wn-fixed-bar {
+  overflow: visible;
+}
+@media (max-width: 560px) {
+  .wn-share-row.wn-fixed-bar {
+    width: calc(100vw - 12px);
+    padding: 6px 7px;
+    gap: 5px;
+  }
+  .wn-share-row.wn-fixed-bar .wn-share-label {
+    display: none;
+  }
+  .wn-share-row.wn-fixed-bar .wn-share-icons {
+    gap: 5px;
+    flex: 0 0 auto;
+  }
+  .wn-share-row.wn-fixed-bar .wn-share-icon {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+  }
+  .wn-share-row.wn-fixed-bar .wn-share-spacer {
+    display: none;
+  }
+  .wn-share-row.wn-fixed-bar .wn-google-favorite {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-left: 8px;
+    padding-right: 8px;
+    gap: 5px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .wn-share-row.wn-fixed-bar .wn-like-icon {
+    flex: 0 0 auto;
+    min-width: 48px;
+    padding-left: 7px;
+    padding-right: 7px;
+    gap: 3px;
+  }
+}
+@media (max-width: 380px) {
+  .wn-share-row.wn-fixed-bar .wn-share-icon {
+    width: 33px;
+    height: 33px;
+    flex-basis: 33px;
+  }
+  .wn-share-row.wn-fixed-bar .wn-google-favorite {
+    font-size: 12px;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  .wn-share-row.wn-fixed-bar .wn-like-icon {
+    min-width: 44px;
+  }
+}
 </style>
 
 
