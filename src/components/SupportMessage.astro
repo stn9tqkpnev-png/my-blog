@@ -206,6 +206,41 @@
   height: 24px;
   margin: 0 auto;
 }
+
+/* wn-google-animated-border */
+@property --wn-google-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.wn-google-favorite {
+  position: relative;
+  isolation: isolate;
+  background: #fff !important;
+  border-color: transparent !important;
+  overflow: visible !important;
+}
+.wn-google-favorite::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--wn-google-angle), #4285f4, #ea4335, #fbbc05, #34a853, #4285f4);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: wn-google-border-spin 3s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+@keyframes wn-google-border-spin {
+  to { --wn-google-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wn-google-favorite::before { animation: none; }
+}
 </style>
 
 
