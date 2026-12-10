@@ -266,6 +266,23 @@
   .wn-like-icon { min-width: 46px; padding: 0 8px !important; gap: 4px; }
   .wn-like-count { font-size: 12px; }
 }
+
+/* wn-like-hit-area */
+.wn-like-icon {
+  position: relative;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.wn-like-icon > * {
+  pointer-events: none;
+}
+.wn-like-icon::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 999px;
+}
 </style>
 
 
