@@ -396,6 +396,22 @@ body:has(.wn-fixed-bar) {
 .wn-google-favorite > span {
   flex: 0 0 auto;
 }
+
+/* wn-sale-banner */
+.wn-sale-banner{position:fixed;right:10px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:79;width:188px;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(18px);transition:opacity .25s ease,transform .25s ease,visibility .25s}
+.wn-sale-banner.wn-sale-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.wn-sale-link{position:relative;display:block;box-sizing:border-box;height:96px;padding:34px 14px 10px;border-radius:12px;background:#14213d;color:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(20,33,61,.28);overflow:hidden}
+.wn-sale-tape{position:absolute;left:12px;top:9px;padding:3px 18px;background:#ffc400;color:#14213d;font-size:12px;font-weight:800;transform:rotate(-3deg)}
+.wn-sale-main{display:block;font-size:22px;font-weight:800;line-height:1.15}
+.wn-sale-sub{display:block;font-size:16px;font-weight:800;line-height:1.25}
+.wn-sale-go{position:absolute;right:12px;bottom:10px;padding:4px 10px;border-radius:999px;background:#e8480c;color:#fff;font-size:12px;font-weight:800}
+.wn-sale-screw{position:absolute;right:24px;bottom:42px;width:15px;height:15px;border:2px solid #5a6680;border-radius:50%;background:#bec6d4}
+.wn-sale-screw:before,.wn-sale-screw:after{content:'';position:absolute;left:2px;top:6px;width:9px;height:2px;background:#46526c}
+.wn-sale-screw:after{transform:rotate(90deg)}
+.wn-sale-ruler{position:absolute;right:5px;top:34px;width:9px;height:48px;background:repeating-linear-gradient(to bottom,#ffc400 0 2px,transparent 2px 10px)}
+.wn-sale-close{position:absolute;right:3px;top:1px;z-index:2;border:0;background:transparent;color:#fff;font-size:18px;line-height:1;padding:5px;cursor:pointer}
+@media (max-width:480px){.wn-sale-banner{right:8px;bottom:calc(72px + env(safe-area-inset-bottom));width:176px}.wn-sale-link{height:92px}}
+@media (prefers-reduced-motion:reduce){.wn-sale-banner{transition:none}}
 </style>
 
 
@@ -580,6 +596,31 @@ body:has(.wn-fixed-bar) {
         if (event.key === 'Escape') closeMenus(null);
       });
     }
+
+
+    /* wn-sale-banner: set start/end/url for each sale. Preview with ?wn-sale-preview=1 */
+    (function () {
+      var SALE = { url: 'https://www.amazon.co.jp/gp/goldbox?pf_rd_p=20c70bd3-55e8-43e0-9189-a73ba28660d2&pf_rd_r=GA16JN75CBPCWF7DHEXV&pd_rd_wg=teTQO&pd_rd_w=HDRSj&content-id=amzn1.sym.20c70bd3-55e8-43e0-9189-a73ba28660d2%3Aamzn1.sym.20c70bd3-55e8-43e0-9189-a73ba28660d2&pd_rd_r=e27756d4-6d04-4b2a-b6af-c70519651c13&qid=1796977891&linkCode=ll2&tag=workbenchnote-22&linkId=ac78011e7d2f5159f74089b4f0bcc892&ref_=as_li_ss_tl', label: 'タイムセール' };
+      var today = new Date().toLocaleDateString('sv-SE');
+      if (localStorage.getItem('wn-sale-closed-date') === today) return;
+      var banner = document.createElement('div');
+      banner.className = 'wn-sale-banner';
+      banner.innerHTML = '<a class="wn-sale-link" target="_blank" rel="nofollow sponsored noopener">' +
+        '<span class="wn-sale-tape">開催中</span><span class="wn-sale-main">Amazon</span>' +
+        '<span class="wn-sale-sub"></span><span class="wn-sale-go">会場へ</span>' +
+        '<span class="wn-sale-screw" aria-hidden="true"></span><span class="wn-sale-ruler" aria-hidden="true"></span></a>' +
+        '<button class="wn-sale-close" type="button" aria-label="セールバナーを閉じる">×</button>';
+      banner.querySelector('.wn-sale-sub').textContent = SALE.label;
+      banner.querySelector('.wn-sale-link').href = SALE.url || '#';
+      document.body.appendChild(banner);
+      banner.querySelector('.wn-sale-close').addEventListener('click', function () {
+        localStorage.setItem('wn-sale-closed-date', today); banner.remove();
+      });
+      var row = document.querySelector('.wn-share-row');
+      var sync = function () { banner.classList.toggle('wn-sale-visible', !!(row && row.classList.contains('wn-fixed-visible'))); };
+      if (row) new MutationObserver(sync).observe(row, { attributes: true, attributeFilter: ['class'] });
+      sync();
+    })();
 
     document.querySelectorAll('.wn-share-row').forEach(function (row, index) {
       if (index === 0) {
