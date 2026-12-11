@@ -601,8 +601,7 @@ body:has(.wn-fixed-bar) {
     /* wn-sale-banner: set start/end/url for each sale. Preview with ?wn-sale-preview=1 */
     (function () {
       var SALE = { url: 'https://www.amazon.co.jp/gp/goldbox?pf_rd_p=20c70bd3-55e8-43e0-9189-a73ba28660d2&pf_rd_r=GA16JN75CBPCWF7DHEXV&pd_rd_wg=teTQO&pd_rd_w=HDRSj&content-id=amzn1.sym.20c70bd3-55e8-43e0-9189-a73ba28660d2%3Aamzn1.sym.20c70bd3-55e8-43e0-9189-a73ba28660d2&pd_rd_r=e27756d4-6d04-4b2a-b6af-c70519651c13&qid=1796977891&linkCode=ll2&tag=workbenchnote-22&linkId=ac78011e7d2f5159f74089b4f0bcc892&ref_=as_li_ss_tl', label: 'タイムセール' };
-      var today = new Date().toLocaleDateString('sv-SE');
-      if (localStorage.getItem('wn-sale-closed-date') === today) return;
+      
       var banner = document.createElement('div');
       banner.className = 'wn-sale-banner';
       banner.innerHTML = '<a class="wn-sale-link" target="_blank" rel="nofollow sponsored noopener">' +
@@ -614,7 +613,7 @@ body:has(.wn-fixed-bar) {
       banner.querySelector('.wn-sale-link').href = SALE.url || '#';
       document.body.appendChild(banner);
       banner.querySelector('.wn-sale-close').addEventListener('click', function () {
-        localStorage.setItem('wn-sale-closed-date', today); banner.remove();
+        banner.remove();
       });
       var row = document.querySelector('.wn-share-row');
       var sync = function () { banner.classList.toggle('wn-sale-visible', !!(row && row.classList.contains('wn-fixed-visible'))); };
