@@ -2,6 +2,7 @@
 title: "SESAME 5をスマートウォッチ（Amazfit）で解錠・施錠する方法｜GASでサーバー代0円"
 description: "Amazfit T-Rex 2などのスマートウォッチでSESAME 5を解錠・施錠する方法を解説。Google Apps Script (GAS) を使ってサーバー代をかけずに自作する手順を、実際の画面写真とコード付きで紹介します。"
 pubDate: "Oct 31 2026"
+updatedDate: 'Dec 12 2026'
 tags: ["SESAME", "スマートウォッチ", "スマートホーム", "Amazfit"]
 heroImage: "../../assets/hero-watch-lock-unlock.webp"
 ---
@@ -291,6 +292,14 @@ function aesCmac(key, message) { const subkeys = generateSubkeys(key); const K1 
 - 秘密情報は、記事や GitHub に実際の値を載せません。
 - 漏れたかもしれないときは、デプロイを削除して作り直します。SESAME の APIキーも、必要に応じて再発行します。
 - **万が一に備え、URLは絶対にSNSやブログに公開せず、厳重に管理してください。**
+
+## よくある疑問
+
+サーバー代はかかりません。Google Apps Script（GAS）の無料枠で動いていて、時計からURLにアクセスすると解錠と施錠が実行されます。
+
+Amazfit以外のスマートウォッチでも、URLにアクセスできるアプリがあれば同じ仕組みが使えます。鍵の操作はGAS側で行うので、時計側はURLを開くだけです。
+
+反応しないときは、GASの公開設定と、時計側のURLが正しいかを先に確認してください。詳しくは上の「うまく動かないとき」にまとめています。
 
 ## まとめ
 
