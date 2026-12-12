@@ -29,14 +29,42 @@ const schema = {
   "dateModified": updatedDate ? new Date(updatedDate).toISOString() : new Date(pubDate).toISOString(),
   "author": {
     "@type": "Person",
-    "name": "Workbench Note"
-  }
+    "name": "Workbench Note",
+    "url": "https://workbench-note.com/profile/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Workbench Note",
+    "url": "https://workbench-note.com/"
+  },
+  "mainEntityOfPage": new URL(currentPath, Astro.site).toString(),
+  "inLanguage": "ja"
 };
+const faqMap = {
+  "/blog/sesame-watch-unlock/": [
+    ["SESAME 5をスマートウォッチで解錠するのにサーバー代はかかりますか？", "かかりません。Google Apps Script（GAS）の無料枠で動いていて、時計からURLにアクセスすると解錠と施錠が実行されます。"],
+    ["Amazfit以外のスマートウォッチでも使えますか？", "URLにアクセスできるアプリがあれば同じ仕組みが使えます。鍵の操作はGAS側で行うので、時計側はURLを開くだけです。"]
+  ],
+  "/blog/trex2-band-review/": [
+    ["Amazfit T-Rex 2のバンド交換にはどんな工具が必要ですか？", "特殊なY字ネジで止まっているので、対応する工具が必要です。マイナスドライバーで回せるネジに交換しておくと次から楽になります。"],
+    ["T-Rex 2のバンドはどこが交換できますか？", "バンドを取り付ける4箇所のうち2箇所が交換できます。残りの2箇所は本体側の作りで、バンドと一体になっています。"]
+  ]
+};
+const faqItems = faqMap[currentPath];
+const schemaOut = faqItems ? [schema, {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqItems.map(([q, a]) => ({
+    "@type": "Question",
+    "name": q,
+    "acceptedAnswer": { "@type": "Answer", "text": a }
+  }))
+}] : schema;
 ---
 
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} image={heroImage} schema={schema} />
+		<BaseHead title={title} description={description} image={heroImage} schema={schemaOut} />
 		<style>
   main {
     width: 100%;
