@@ -109,7 +109,7 @@ const schemaOut = faqItems ? [schema, {
 		<main>
 			<article>
 				<div class="hero-image">
-					{heroImage && <Image src={heroImage} alt="" />}
+					{heroImage && <Image src={heroImage} alt="" loading="eager" fetchpriority="high" />}
 				</div>
 				<div class="prose">
 			<Breadcrumbs title={title} />
@@ -208,6 +208,7 @@ document.getElementById('load-more-wrapper').style.display = 'none';
     pre.appendChild(btn);
   });
 </script>
+<script is:inline data-wn-lazy-images>document.querySelectorAll(".prose img").forEach(function(img){if(!img.hasAttribute("loading")){img.setAttribute("loading","lazy");}img.setAttribute("decoding","async");});</script>
 </body>
 </html>
 
