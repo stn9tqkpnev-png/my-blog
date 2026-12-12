@@ -88,7 +88,7 @@ const schema = {
 			<div class="pr-notice">本記事にはアフィリエイト広告（PR）が含まれます。</div>
 					<div class="title">
 						<div class="date">
-							<FormattedDate date={pubDate} />
+							<FormattedDate date={pubDate} />{updatedDate && <span>（更新: <FormattedDate date={updatedDate} />）</span>}
 							{updatedDate && (
 								<div class="last-updated-on">
 									Last updated on <FormattedDate date={updatedDate} />
