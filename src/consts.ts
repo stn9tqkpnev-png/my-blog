@@ -6,6 +6,7 @@ export const CATEGORIES = [
   { name: 'スマートホーム', slug: 'smarthome', tags: ['SESAME', 'スマートホーム'] },
   { name: 'アプリ', slug: 'app', tags: ['Androidアプリ', '音声入力', 'アプリ'] },
   { name: '買い物', slug: 'shopping', tags: ['AliExpress', '買い物'] },
+  { name: 'スマートフォン', slug: 'smartphone', tags: ['スマートフォン', 'スマホ'] },
 ];
 
 export function getCategoryOf(tags: string[] | undefined) {
