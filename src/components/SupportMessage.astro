@@ -617,7 +617,7 @@ body:has(.wn-fixed-bar) {
         '<button class="wn-sale-close" type="button" aria-label="セールバナーを閉じる">×</button>';
       if (SALE.image) {
         banner.classList.add('wn-sale-has-image');
-        banner.querySelector('.wn-sale-link').innerHTML = '<img class="wn-sale-img" alt="Amazon クリスマスSale 12月17日から12月23日まで"><span class="wn-sale-brand">Amazon</span>';
+        banner.querySelector('.wn-sale-link').innerHTML = '<img class="wn-sale-img" alt="Amazon クリスマスSale 12月17日から12月23日まで">';
         banner.querySelector('.wn-sale-img').src = SALE.image;
       }
       banner.querySelector('.wn-sale-tape') && (banner.querySelector('.wn-sale-tape').textContent = SALE.tape);
