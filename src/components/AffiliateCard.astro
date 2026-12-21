@@ -32,8 +32,8 @@ const singleRakuten = label1.includes("楽天");
       {singleRakuten && !url2 ? (
         <span class="aff-btn__r" aria-hidden="true">R</span>
       ) : (
-        <svg class="aff-btn__icon" viewBox="2 6 20 10" aria-hidden="true">
-          <path d="M4 9c4.5 5 11 5.500 15.500 1.500" /><path d="M16.500 8.500l3 2-2.500 3" />
+        <svg class="aff-btn__icon" viewBox="2 7 20 8" aria-hidden="true">
+          <path d="M4 10c4 3 10 3.5 15 0.5" /><path d="M16.8 8.2l2.4 2-2 2.4" />
         </svg>
       )}
       {label1}
@@ -142,14 +142,14 @@ const singleRakuten = label1.includes("楽天");
 
   .aff-btn__icon {
     flex: none;
-    width: 28px;
-    height: 14px;
+    width: 26px;
+    height: 12px;
   }
 
   .aff-btn--amazon .aff-btn__icon {
     fill: none;
     stroke: var(--amz-icon);
-    stroke-width: 2.2;
+    stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
