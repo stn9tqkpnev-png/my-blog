@@ -13,6 +13,7 @@ const label1 = buttonText.replace(/\s*▶\s*$/, "");
 const label2 = buttonText2.replace(/\s*▶\s*$/, "");
 const singleRakuten = label1.includes("楽天");
 const singleAmazon = label1.includes("Amazon");
+const singleAli = label1.includes("AliExpress");
 ---
 {banner ? (
 <div class="banner-box" style="position: relative; margin: 24px 0;">
@@ -29,8 +30,10 @@ const singleAmazon = label1.includes("Amazon");
     <p class="aff-card__name">{title}</p>
   </a>
   <div class="aff-card__buttons">
-    <a class={url2 || singleAmazon ? "aff-btn aff-btn--amazon" : singleRakuten ? "aff-btn aff-btn--rakuten" : "aff-btn aff-btn--plain"} href={url} target="_blank" rel="sponsored noopener">
-      {!url2 && !singleAmazon && !singleRakuten ? null : singleRakuten && !url2 ? (
+    <a class={url2 || singleAmazon ? "aff-btn aff-btn--amazon" : singleRakuten ? "aff-btn aff-btn--rakuten" : singleAli ? "aff-btn aff-btn--ali" : "aff-btn aff-btn--plain"} href={url} target="_blank" rel="sponsored noopener">
+      {!url2 && singleAli ? (
+        <span class="aff-btn__a" aria-hidden="true">A</span>
+      ) : !url2 && !singleAmazon && !singleRakuten ? null : singleRakuten && !url2 ? (
         <span class="aff-btn__r" aria-hidden="true">R</span>
       ) : (
         <img class="aff-btn__icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGwAAAAsCAYAAACAPl2hAAAED0lEQVR42u2bUUhUQRSGv90NNgsMjcLIKCh6MIosH6SCygcjISgoDIIEI6HwoYegh6AoKAqKgiKhUCoICoOiQElIDJSCoEBRUBKMhKKoSFASEnuYc2td1907d+fe3dX5YJFdZ2e488+cOefM2dCiggIsaVMsf38AY34OFLZz7ZlK4CswCXyS16i8j311ALeAfBODhuwO88Rt4KjH734D2oHnwAMrmP/sAZ4Z7G8QGACqrGD+MAos8KlvR7hBe4aZY4GPfa8FPsiiKLeC5daieC1OTakVLHdYArwDOq1g3rmZgTG3Av0Akfl5eVYCPVqBncCqgMddDHy3gnnjrgTFW4BQgJZqk3XrzRAFSuTMWYLKauQDK4ENwGqgyMA447GC3QDq4xocBB5ZPYxRDVwQAb3Q5wj2VVZGIobFXk/Y+TbKXqAJ0DFxH8PAqSRigcpE/wEq7Bwb5SlQKGegW76FgUsuG7+UYM5inj6X7YZ0vZty8Y722zk2SonLdgNe3dFm4KGd5+B3YjrxQzUJcl0WbXQuNjvDwPk0BnNyXb9Q6ROLPod1vcSzwIiBVdIp59tc8SZbmF4OcMFDP/vcBs0w9QKzBdht6GF6UDUPX2aZSOuBx6h7q2TouOqTbl16YGnsGVYFHDH4YJ9RBSgls0CoWpnYbhdigSq6MU0bTE9aNsnqaDc0yHagF/gNXEkRoGfj2dIrQjVqfveY4XYA9+NNYqJV1ejTZBwHGrJMoCLgsqYTkK5Z7BZr5Lq/VNn6KDCEmUxzItqBGlS+MhOUycIp86FvN4JN6vaXKg4bB5aJJ+kHFagCzElU8UmzQccnlohYjDNyrjpe3VufxHJDuUbb5/9U07wPu6Vpd9PhJyrHNiwLp1s+H5P3UVSxShRYiLqyiMj7qIQaxfwvow6Si8DpFG065Ix3wyrgoxfBHF6I224J0By6MYkzsUs66bPaTOG6S7FuaJ7zeDWJM8VcDczd1NRPEUDnnNfZXetiN4aJ4pEeYBuwAuiaY2IdQF1C6oh1QnOMKVbMZLXPsAgXQqVvZiuP5Bm9Puc1jbYn4z8I+7jyQiJgzywQaQKVtguhCpO8Uq/Z/mpQgjl0ocq8QkAd8CqHROqRjEwImIdK26WLjrPRmtBdzFBdYi1wLkMxUiLGUD+uezLTRBlAN4YtFIcmKwSL9zKPyQ6MBDDeuAShb4B7mEt0m/QMB4E12bTDklEqtv6QZCy8njn9qB/IdYtDdCeDz1QpyYa0dhdim7ON93LAO3dz+ahrmXFUfaSzSyZI/6Y8KHRMf9tMYmWrYPGM5JAwyUycW3Yl+6f9fVgwuPWOU8Z19udGwbEc2JzCU92YqhO7w4KjDrnmT+JsYQXLLmqAHaj01pg4F05wPuCmg7/EC8Sl0e/8qAAAAABJRU5ErkJggg==" alt="" aria-hidden="true" />
@@ -137,6 +140,27 @@ const singleAmazon = label1.includes("Amazon");
     color: #14213D;
     border: 1px solid #14213D;
     border-bottom: 4px solid #14213D;
+  }
+
+  .aff-btn--ali {
+    background: #FFFFFF;
+    color: #D92B2B;
+    border: 2px solid #FF4747;
+    border-bottom: 4px solid #D92B2B;
+  }
+
+  .aff-btn__a {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #FF4747;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
   }
 
   .aff-btn--rakuten {
