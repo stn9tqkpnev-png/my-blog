@@ -4,9 +4,11 @@ interface Props {
   image: string;
   title: string;
   buttonText?: string;
+  url2?: string;
+  buttonText2?: string;
   banner?: boolean;
 }
-const { url, image, title, buttonText = "Amazonで見る ▶", banner = false } = Astro.props;
+const { url, image, title, buttonText = "Amazonで見る ▶", url2, buttonText2 = "楽天で見る ▶", banner = false } = Astro.props;
 ---
 {banner ? (
 <div class="banner-box" style="position: relative; margin: 24px 0;">
@@ -14,6 +16,22 @@ const { url, image, title, buttonText = "Amazonで見る ▶", banner = false } 
   <a href={url} target="_blank" rel="sponsored noopener" style="display: block;">
     <img src={image} alt={title} style="width: 100%; height: auto; border-radius: 8px; display: block;">
   </a>
+</div>
+) : url2 ? (
+<div class="affiliate-box">
+  <span class="pr-badge">PR</span>
+  <a href={url} target="_blank" rel="sponsored noopener" style="text-decoration: none; display: block;">
+    <img src={image} alt={title} style="width: 100%; max-width: 520px; height: auto; border-radius: 8px; margin-bottom: 15px; display: inline-block;">
+    <p style="color: #14213D; font-size: 16px; margin: 0 0 15px 0;">{title}</p>
+  </a>
+  <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+    <a href={url} target="_blank" rel="sponsored noopener" style="text-decoration: none;">
+      <div class="btn-affiliate">{buttonText}</div>
+    </a>
+    <a href={url2} target="_blank" rel="sponsored noopener" style="text-decoration: none;">
+      <div class="btn-affiliate">{buttonText2}</div>
+    </a>
+  </div>
 </div>
 ) : (
 <div class="affiliate-box">
