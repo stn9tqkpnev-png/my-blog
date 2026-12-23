@@ -1,6 +1,6 @@
 ---
-title: 'スマホを取り出さずに現在位置を記録したかったので、T-Rex 2で使える位置メモを作りました'
-description: '思った時に現在位置を記録できる、T-Rex 2のミニアプリとAndroidアプリのセットです。時計でSCANを押すとスマホに履歴が残り、Googleマップで開けます。'
+title: 'スマホを取り出さずに現在位置を記録したかったので、T-Rex 2で使える位置情報記録アプリを作りました'
+description: 'Amazfit T-Rex 2のミニアプリで現在位置のGPS位置情報を記録し、Androidスマホに履歴を残せる位置情報記録アプリです。時計でSCANを押すとスマホに保存され、Googleマップで開けます。'
 pubDate: 'Dec 23 2026 19:10'
 heroImage: '../../assets/location-memo-hero.webp'
 tags: ['アプリ', 'Androidアプリ', 'Amazfit', 'T-Rex 2']
@@ -18,15 +18,15 @@ import SupportMessage from "../../components/SupportMessage.astro";
 
 時計でLocation Saveを開いてSCANを押すだけです。
 
-![Location Saveの起動画面](/images/location-memo-watch-start.webp)
+![T-Rex 2 位置情報記録ミニアプリ Location Saveの起動画面](/images/location-memo-watch-start.webp)
 
-![Location Saveの計測中画面](/images/location-memo-watch-getting.webp)
+![T-Rex 2 GPS位置情報の計測中画面](/images/location-memo-watch-getting.webp)
 
-![Location Saveの計測完了画面](/images/location-memo-watch-saved.webp)測っている間はGetting...と表示され、取れると座標とSavedが出ます。スマホ側では何もしなくても履歴に増えています。履歴は最大200件まで残り、削除ボタンで消せます。削除の時は確認が出ます。
+![T-Rex 2 位置情報記録の完了画面](/images/location-memo-watch-saved.webp)測っている間はGetting...と表示され、取れると座標とSavedが出ます。スマホ側では何もしなくても履歴に増えています。履歴は最大200件まで残り、削除ボタンで消せます。削除の時は確認が出ます。
 
-![位置メモの履歴画面](/images/location-memo-history.webp?v=2)
+![Android位置メモアプリの履歴画面](/images/location-memo-history.webp?v=2)
 
-## インストール方法
+## T-Rex 2ミニアプリと位置メモのインストール方法
 
 まずスマホ側です。GitHubから位置メモのAPKをダウンロードしてインストールし、一度開いて通知を許可してください。
 
@@ -34,7 +34,7 @@ import SupportMessage from "../../components/SupportMessage.astro";
 
 次に時計側です。Zeppアプリで開発者モードをオンにして、時計の開発者モード画面のScanで下のQRコードを読み取ると、Location Saveが入ります。スマホでこの記事を見ている場合は、下のQRコードが表示された画面をスクリーンショットして、Scan画面のギャラリーからその画像を選ぶと読み込めます。
 
-![Location SaveのQRコード](/images/location-memo-qr.webp)
+![T-Rex 2ミニアプリ Location SaveのQRコード](/images/location-memo-qr.webp)
 
 ## 注意点
 
