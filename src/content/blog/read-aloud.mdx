@@ -67,11 +67,11 @@ Android標準の「選択して読み上げ」の声と喋り方が、どうも�
 
 素性の知れない物を入れるのは、本来慎重になった方がいいと思います。[ソースコード](https://github.com/stn9tqkpnev-png/read-aloud/blob/main/build_read_aloud.sh)は全部公開していますので、中身を確認して判断してください。
 
-許可は、画面の文字を読むためのユーザー補助と、アイコンや枠を表示するための重ね表示、読み上げ中の通知だけです。文章は端末の外へ送信しません。
+許可は、画面の文字を読むためのユーザー補助と、アイコンや枠を表示するための重ね表示、読み上げ中の通知だけです。アプリ自体は通信しません。文章は音声エンジンへ渡り、声によってはネットワーク経由で音声を作る場合があります。パスワード欄は読み飛ばします。
 
 もともと自分用に作った物なので、インストールと利用は自己責任でお願いします。
 
-<p style="text-align:center;margin:24px 0;"><a href="https://github.com/stn9tqkpnev-png/read-aloud/releases/download/v2.5/read-aloud-v2.5.apk" style="display:inline-block;background:#14213D;color:#fff;font-weight:700;padding:14px 28px;border-radius:999px;text-decoration:none;">GitHubから読み上げ v2.5 をダウンロード</a></p>
+<p style="text-align:center;margin:24px 0;"><a href="https://github.com/stn9tqkpnev-png/read-aloud/releases/download/v2.7/read-aloud-v2.7.apk" style="display:inline-block;background:#14213D;color:#fff;font-weight:700;padding:14px 28px;border-radius:999px;text-decoration:none;">GitHubから読み上げ v2.7 をダウンロード</a></p>
 
 ダウンロードしたファイルをタップするとインストールが始まります。提供元不明のアプリの許可を求められたら、案内に従って許可してください。Playプロテクトの警告が出た場合は、「詳細」を開くとインストールに進めます。
 
@@ -98,5 +98,9 @@ Android標準の「選択して読み上げ」の声と喋り方が、どうも�
 機能は私が必要な範囲だけですが、同じような物が欲しかった方がいたら、よかったら使ってみてください。
 
 自分用に作ったアプリでは、測った記録も残せる[「カメラ定規」](/blog/camera-ruler/)や、車を降りると駐車位置を自動で保存する[「駐車メモ」](/blog/parking-memo/)もあります。
+
+## 更新履歴
+
+v2.7では、パスワード欄を読み飛ばすようにしました。クリップボードの中身を自動で読み上げる仕組みはなくし、通知に読み上げ中の本文も出さないようにしました。ユーザー補助をオフにしたときの後始末と、通知の「止める」が効かないことがある点も直しています。
 
 <SupportMessage />
