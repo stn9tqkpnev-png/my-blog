@@ -1,9 +1,9 @@
 ---
 title: "SESAME 5をスマートウォッチ（Amazfit）で解錠・施錠する方法｜GASでサーバー代0円"
-description: "Amazfit T-Rex 2などのスマートウォッチでSESAME 5を解錠・施錠する方法を解説。Google Apps Script (GAS) を使ってサーバー代をかけずに自作する手順を、実際の画面写真とコード付きで紹介します。"
+description: "SESAME 5（セサミ5）をAmazfitスマートウォッチで解錠・施錠する方法です。時計用アプリHTTPとGoogle Apps Script（GAS）を使い、サーバー代0円でボタン一つで開け閉めできます。必要な物と設定手順をまとめました。"
 pubDate: "Oct 31 2026"
-updatedDate: 'Dec 12 2026'
-tags: ["SESAME", "スマートウォッチ", "スマートホーム", "Amazfit"]
+updatedDate: 'Dec 26 2026'
+tags: ["SESAME", "スマートウォッチ", "スマートホーム", "Amazfit", "SESAME 5", "セサミ5", "スマートウォッチ解錠", "GAS"]
 heroImage: "../../assets/hero-watch-lock-unlock.webp"
 ---
 import AffiliateCard from "../../components/AffiliateCard.astro";
@@ -22,7 +22,7 @@ HTTP リクエストを受け取る側には、本来はサーバーが必要で
 
 **注意**: この記事の内容は、玄関の鍵を操作するものです。APIキーやシークレットキーなどの秘密情報は、記事や GitHub に絶対に載せないでください。
 
-## 仕組み
+## SESAME 5をスマートウォッチで解錠する仕組み
 
 - **時計の「HTTP」アプリ**: ボタンを押すと、リクエストを送る
 - **GAS**: リクエストを受け取る中継役。SESAME の API に命令を送る
@@ -59,7 +59,7 @@ HTTP リクエストを受け取る側には、本来はサーバーが必要で
   </div>
 </div>
 
-スマートロック自体の選び方は、[スマートロックの横断比較](/blog/smart-lock-comparison/)にまとめています。
+スマートロック自体の選び方は、[スマートロックの横断比較](/blog/smart-lock-comparison/)にまとめています。SESAME 5を3年間使った感想は[SESAME 5の3年レビュー](/blog/sesame5-3years-review/)に、電池交換の手順は[セサミ5の電池交換方法](/blog/sesame5-battery-replacement/)にあります。
 
 <SupportMessage />
 
@@ -276,7 +276,7 @@ function aesCmac(key, message) { const subkeys = generateSubkeys(key); const K1 
 2. SESAME が動いたかを、目で見て確認します。SESAME アプリで、状態を見ても構いません。
 3. 問題なければ、解錠も試します。
 
-## うまく動かないとき
+## SESAMEがスマートウォッチで開かないとき
 
 - Web アプリの URL が、正しくコピーできているか確認します。
 - コードを書き換えた場合は、「デプロイを管理」で新しいバージョンに更新したか確認します。
