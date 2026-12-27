@@ -18,3 +18,10 @@ export function getCategoryOf(tags: string[] | undefined) {
   }
   return { name: 'その他', slug: 'other', tags: [] };
 }
+
+export function getCategoriesOf(categories: string[] | undefined, tags: string[] | undefined) {
+  if (categories && categories.length > 0) {
+    return categories.map((name) => CATEGORIES.find((c) => c.name === name) || { name, slug: 'other', tags: [] });
+  }
+  return [getCategoryOf(tags)];
+}
