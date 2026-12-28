@@ -1,0 +1,54 @@
+---
+title: "SESAMEアプリ更新でBluetooth接続を作り直し。登録できない・待ち続ける問題が直りました"
+description: "SESAMEアプリの2026年12月27日の更新で、Bluetooth接続の基盤が作り直されました。登録に失敗したあとやり直せない問題や、応答がなく待ち続ける問題が直っています。古いアプリは動かなくなる可能性があり、早めの更新が安全です。"
+pubDate: "Dec 28 2026 16:35"
+heroImage: "../../assets/sesame-app-bluetooth-update-20261227-hero.webp"
+tags: ["SESAME", "スマートホーム", "スマートロック", "SESAME 5", "アプリ更新", "Bluetooth", "登録できない"]
+categories: ['スマートホーム', 'アプリ']
+---
+import AffiliateCard from "../../components/AffiliateCard.astro";
+import SupportMessage from "../../components/SupportMessage.astro";
+
+SESAMEのアプリが、2026年12月27日に更新されました。Android版は3.0.266（978）、iPhone版は3.0.164（784）です。今回は見た目の変更ではなく、Bluetooth接続の基盤そのものを作り直した更新です。公式は、AIを使って作り直したと書いています。
+
+対象は特定の機種だけではありません。アプリ全体の更新なので、SESAME 5を使っている場合も対象です。TouchやFaceシリーズ、Hub3まわりの個別の修正も含まれています。
+
+## 登録に失敗したあと、すぐにやり直せる形に
+
+デバイスの追加（登録）に失敗したあと、すぐにやり直せない問題が直りました。失敗したときに「登録中」のままになり、もう一度押しても始まらなかったそうです。登録の途中でBluetoothが切れると、画面が止まったままになる問題も直っています。iPhoneでは最長60秒止まることがあったそうです。
+
+今回の更新では、失敗したら「登録できる」状態に戻ります。途中で切断された場合も、すぐに失敗として終わる形です。登録できないまま画面が進まない、という場面が減ります。
+
+## 応答がないときは、30秒で失敗として終わる形に
+
+施錠・解錠、設定、読み取りといったBluetoothの操作で、デバイスから応答がないといつまでも待ち続ける問題も直りました。これまでは待ち時間の上限がなかったそうです。
+
+今回の更新では、30秒応答がない場合や、途中で切断された場合は失敗として終わります。10秒以内に接続できない場合や、接続後15秒以内にログインが終わらない場合は、自動で切断してつなぎ直す形です。Bluetoothがつながらないときに、アプリが止まったままにならないための変更です。
+
+## 拒否されても成功扱いだった設定も、結果が分かる形に
+
+一部の設定がデバイスに拒否されても、アプリが成功として扱っていた問題も直りました。TouchやFaceシリーズへの錠の追加・解除、カードと暗証番号の操作が例として挙がっています。デバイスの返信に入っている結果コードをアプリが見ていなかったことが原因だそうです。
+
+あわせて、TouchやFaceシリーズへのカード・暗証番号の一括インポートも速くなりました。これまでは1パケット送るたびに4秒待っていたところ、デバイスの返信を受け取ったらすぐ次を送る形です。途中で失敗した場合は、その場で止めて失敗を返します。
+
+## Androidでは、Hub3の近くで起きやすい停止も修正
+
+Androidでは、復号できないBluetoothパケットを1つ受け取ると、そのデバイスの状態が更新されなくなり、コマンドにも応答しなくなる問題が直りました。つなぎ直すまで続く問題で、Hub3の近くで起きやすいと書かれています。
+
+Hub3は、SESAMEをインターネットにつなぐための機器です。つまり、インターネットにつながっているSESAMEの近くで起きやすい問題、という読み方もできます。Hub3を使っていない場合でも、登録や応答待ちの修正はアプリ全体の話なので、更新する意味はあります。
+
+## 古いアプリは、早めに最新版へ
+
+もう1つ大事な点があります。サーバー側で古い仕組みの整理が始まるため、Androidは2026年9月30日より前、iPhoneは2026年11月6日より前のアプリは、正しく動かなくなることがあるそうです。公式は、古いバージョンを使っている場合は早めに最新版へ更新するよう案内しています。
+
+更新の詳しい内容は、[公式の変更履歴](https://candyhouse.co/pages/changelog)に書かれています。
+
+## アプリはこちら
+
+<a href="https://play.google.com/store/apps/details?id=co.candyhouse.sesame2" target="_blank" rel="noopener" style="display:block; width:100%; max-width:400px; margin:16px auto; padding:10px 8px; background:#fff; border:2px solid #1A2240; border-bottom-width:3px; border-radius:999px; text-decoration:none!important; color:#1A2240!important; text-align:center; font-size:14px; font-weight:700; box-sizing:border-box;">セサミ、ひらけゴマ（Google Play）</a>
+
+前回の大きな更新については、[SESAMEの手ぶら解錠に10分の期限が付きました](/blog/sesame-update-202612/)にまとめています。SESAME 5を3年間使った感想は[SESAME 5を3年間使った感想](/blog/sesame5-3years-review/)、スマートロック全体の比較は[スマートロック比較](/blog/smart-lock-comparison/)にあります。
+
+<AffiliateCard url="https://www.amazon.co.jp/dp/B0C22VNG6M/ref=cm_sw_r_as_gl_apa_gl_i_dl_B241QW81FHRQ82EDAYW1?linkCode=ml1&tag=workbenchnote-22&linkId=c3ce3b9e03285b0103078ea1201d9de5" image="/images/amazon-sesame6pro.webp" title="SESAME 6 Pro スマートロック" buttonText="Amazonで詳細を見る ▶" />
+
+<SupportMessage />
