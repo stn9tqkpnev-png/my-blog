@@ -416,6 +416,94 @@ body:has(.wn-fixed-bar) {
 .wn-sale-close{position:absolute;right:3px;top:1px;z-index:2;border:0;background:transparent;color:#fff;font-size:18px;line-height:1;padding:5px;cursor:pointer}
 @media (max-width:480px){.wn-sale-banner{right:8px;bottom:calc(72px + env(safe-area-inset-bottom));width:176px}.wn-sale-banner.wn-sale-has-image{width:176px}.wn-sale-link{height:92px}}
 @media (prefers-reduced-motion:reduce){.wn-sale-banner{transition:none}}
+
+/* wn-upper-row: ブックマーク／ホーム画面追加の上段（4番: 上段25px） */
+.wn-upper-row { display: none; }
+.wn-share-row.wn-fixed-bar { flex-wrap: wrap; row-gap: 6px; border-radius: 24px; }
+.wn-share-row.wn-fixed-bar .wn-upper-row {
+  display: flex;
+  flex: 0 0 100%;
+  gap: 5px;
+  box-sizing: border-box;
+}
+.wn-upper-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 25px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.wn-upper-button svg { width: 14px; height: 14px; flex: 0 0 auto; display: block; }
+.wn-upper-bookmark { background: #fff; border: 1.5px solid #14213d; color: #14213d; }
+.wn-upper-bookmark svg { color: #e8480c; }
+.wn-upper-home { background: #e8480c; border: 1.5px solid #e8480c; color: #fff; }
+@media (max-width: 340px) {
+  .wn-upper-button { font-size: 12px; }
+  .wn-upper-button svg { width: 12px; height: 12px; }
+}
+.wn-guide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 10px);
+  z-index: 90;
+  box-sizing: border-box;
+  padding: 14px 16px 12px;
+  background: #fff;
+  border: 1.5px solid #14213d;
+  border-radius: 16px;
+  box-shadow: 0 14px 34px rgba(20, 33, 61, 0.22);
+  color: #14213d;
+  white-space: normal;
+  text-align: left;
+}
+.wn-guide[hidden] { display: none; }
+.wn-guide-title { font-size: 15px; font-weight: 800; line-height: 1.4; padding-right: 28px; }
+.wn-guide-text { margin-top: 6px; font-size: 14px; line-height: 1.65; }
+.wn-guide-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 7px 16px;
+  border: 1.5px solid #14213d;
+  border-radius: 999px;
+  background: #fff6ec;
+  color: #14213d;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.wn-guide-close {
+  position: absolute;
+  right: 6px;
+  top: 4px;
+  border: 0;
+  background: transparent;
+  color: #14213d;
+  font-size: 20px;
+  line-height: 1;
+  padding: 6px;
+  cursor: pointer;
+}
+/* 上段の分（25px+行間6px）だけ、セールバナーと下余白をずらす */
+.wn-sale-banner { bottom: calc(113px + env(safe-area-inset-bottom)); }
+body:has(.wn-fixed-bar) { padding-bottom: 115px; }
+@media (max-width: 480px) {
+  .wn-sale-banner { bottom: calc(103px + env(safe-area-inset-bottom)); }
+  body:has(.wn-fixed-bar) { padding-bottom: 103px; }
+}
 </style>
 
 
@@ -433,6 +521,16 @@ body:has(.wn-fixed-bar) {
   <div class="km-support-note">（アフィリエイト広告を利用しています）</div>
 </div>
 <nav class="wn-share-row" aria-label="シェア">
+  <div class="wn-upper-row">
+    <button class="wn-upper-button wn-upper-bookmark" type="button" data-wn-bookmark aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>ブックマークに追加</button>
+    <button class="wn-upper-button wn-upper-home" type="button" data-wn-home-add aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>ホーム画面に追加</button>
+  </div>
+  <div class="wn-guide" data-wn-guide role="dialog" aria-label="追加のしかた" hidden>
+    <button class="wn-guide-close" type="button" data-wn-guide-close aria-label="案内を閉じる">×</button>
+    <div class="wn-guide-title" data-wn-guide-title></div>
+    <p class="wn-guide-text" data-wn-guide-text></p>
+    <a class="wn-guide-link" data-wn-guide-link href="https://workbench-note.com/" hidden>トップページを開く</a>
+  </div>
   <span class="wn-share-label">シェア</span>
   <span class="wn-share-icons">
     <a class="wn-share-icon wn-share-x" data-wn-share="x" href="#" target="_blank" rel="noopener" aria-label="Xでシェア">X</a>
@@ -765,6 +863,79 @@ body:has(.wn-fixed-bar) {
           }
         });
       }
+    });
+
+    /* wn-upper-row: ブックマーク／ホーム画面追加の案内 */
+    document.querySelectorAll('.wn-share-row').forEach(function (row) {
+      var bookmarkButton = row.querySelector('[data-wn-bookmark]');
+      var homeAddButton = row.querySelector('[data-wn-home-add]');
+      var guide = row.querySelector('[data-wn-guide]');
+      if (!bookmarkButton || !homeAddButton || !guide) return;
+      if (bookmarkButton.dataset.wnReady === '1') return;
+      bookmarkButton.dataset.wnReady = '1';
+      homeAddButton.dataset.wnReady = '1';
+      var guideTitle = guide.querySelector('[data-wn-guide-title]');
+      var guideText = guide.querySelector('[data-wn-guide-text]');
+      var guideLink = guide.querySelector('[data-wn-guide-link]');
+      var ua = window.navigator.userAgent || '';
+      var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/.test(ua);
+      var isMac = /Macintosh|MacIntel/.test(ua) && !isIOS;
+      function closeGuide() {
+        guide.hidden = true;
+        bookmarkButton.setAttribute('aria-expanded', 'false');
+        homeAddButton.setAttribute('aria-expanded', 'false');
+      }
+      function openGuide(button, titleText, bodyText, showLink) {
+        var wasOpen = !guide.hidden && button.getAttribute('aria-expanded') === 'true';
+        closeGuide();
+        if (wasOpen) return;
+        guideTitle.textContent = titleText;
+        guideText.textContent = bodyText;
+        guideLink.hidden = !showLink;
+        guide.hidden = false;
+        button.setAttribute('aria-expanded', 'true');
+      }
+      guide.querySelector('[data-wn-guide-close]').addEventListener('click', closeGuide);
+      bookmarkButton.addEventListener('click', function () {
+        if (isIOS) {
+          openGuide(bookmarkButton, 'ブックマークに追加', '下のボタンでトップページを開いてから、Safariの共有ボタン（□に↑のマーク）を押して「ブックマークに追加」を選んでください。', true);
+        } else if (isAndroid) {
+          openGuide(bookmarkButton, 'ブックマークに追加', '下のボタンでトップページを開いてから、ブラウザのメニュー（⋮）を開いて、☆マーク、または「ブックマークに追加」を選んでください。', true);
+        } else if (isMac) {
+          openGuide(bookmarkButton, 'ブックマークに追加', '下のボタンでトップページを開いてから、キーボードの Command + D を押すとブックマークに追加できます。', true);
+        } else {
+          openGuide(bookmarkButton, 'ブックマークに追加', '下のボタンでトップページを開いてから、キーボードの Ctrl + D を押すとブックマークに追加できます。', true);
+        }
+      });
+      homeAddButton.addEventListener('click', function () {
+        if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
+          openGuide(homeAddButton, 'ホーム画面に追加', 'すでにホーム画面から開いています。そのまま使えます。', false);
+          return;
+        }
+        var promptEvent = window.__wnInstallPrompt;
+        if (promptEvent) {
+          closeGuide();
+          promptEvent.prompt();
+          if (promptEvent.userChoice) {
+            promptEvent.userChoice.then(function () { window.__wnInstallPrompt = null; });
+          }
+          return;
+        }
+        if (isIOS) {
+          openGuide(homeAddButton, 'ホーム画面に追加', 'Safariの共有ボタン（□に↑のマーク）を押して、「ホーム画面に追加」を選んでください。トップページのアイコンがホーム画面にできます。', false);
+        } else if (isAndroid) {
+          openGuide(homeAddButton, 'ホーム画面に追加', 'ブラウザのメニュー（⋮）を開いて、「ホーム画面に追加」または「アプリをインストール」を選んでください。', false);
+        } else {
+          openGuide(homeAddButton, 'ホーム画面に追加', 'スマートフォンのブラウザでこのサイトを開くと、ホーム画面に追加できます。パソコンでは、ブラウザのメニューからブックマークに追加できます。', false);
+        }
+      });
+      document.addEventListener('click', function (event) {
+        if (!guide.hidden && !event.target.closest('.wn-share-row')) closeGuide();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeGuide();
+      });
     });
   })();
 </script>
