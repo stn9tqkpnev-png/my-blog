@@ -12,6 +12,7 @@ export default defineConfig({
     '/category/アプリ/': '/category/app/',
     '/category/買い物/': '/category/shopping/',
     '/blog/trex3-blackfriday-sale/': '/blog/trex-series-comparison/',
+    '/blog/amazon-year-end-sale-2026/': '/',
   },
   image: { service: { entrypoint: 'astro/assets/services/noop' } },
   markdown: { processor: unified() },
